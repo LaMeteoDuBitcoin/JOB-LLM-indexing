@@ -1,0 +1,4 @@
+.DS_Store
+data/imdb/*
+data/imdb.tgz
+!data/.gitkeep
