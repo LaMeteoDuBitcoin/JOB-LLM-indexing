@@ -2,3 +2,7 @@
 data/imdb/*
 data/imdb.tgz
 !data/.gitkeep
+.venv/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
