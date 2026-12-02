@@ -94,6 +94,32 @@ docker rm job-postgres
 docker compose up -d --wait
 ```
 
+## Export the schema and statistics for the LLM
+
+The Python tooling uses [uv](https://docs.astral.sh/uv/). With PostgreSQL running and the data
+loaded, install the dependencies and run the export:
+
+```sh
+uv sync
+uv run scripts/export_context.py
+```
+
+It reads the catalog (tables, columns, row counts, sizes, `pg_stats`, indexes) without changing
+the database and writes `context/schema_stats.json` (complete, structured) and
+`context/schema_stats.md` (compact text for LLM prompts). Next to the `pg_stats` planner estimates,
+it computes exact distinct counts and NULL fractions with full scans (about 2 minutes; skip with
+`--no-exact`) without altering `pg_stats`. The JOB schema declares no foreign keys,
+so join relations come from a mapping in the script. Override the connection with the usual
+`PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` and `PGDATABASE` variables.
+
+Check code quality before committing:
+
+```sh
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+```
+
 ## Version française
 
 Ce dépôt contient les requêtes du **Join Order Benchmark** (JOB), issues de l’article
@@ -192,4 +218,31 @@ pas.
 docker stop job-postgres
 docker rm job-postgres
 docker compose up -d --wait
+```
+
+### Exporter le schéma et les statistiques pour le LLM
+
+Les outils Python utilisent [uv](https://docs.astral.sh/uv/). Une fois PostgreSQL démarré et les
+données chargées, installez les dépendances puis lancez l’export :
+
+```sh
+uv sync
+uv run scripts/export_context.py
+```
+
+Le script lit le catalogue (tables, colonnes, nombres de lignes, tailles, `pg_stats`, index) sans
+modifier la base et écrit `context/schema_stats.json` (complet, structuré) et
+`context/schema_stats.md` (texte compact pour les prompts du LLM). En plus des estimations de
+`pg_stats`, il calcule le nombre exact de valeurs distinctes et la part de NULL par parcours complet
+(environ 2 minutes ; option `--no-exact` pour l’éviter) sans modifier `pg_stats`. Le schéma JOB ne déclare aucune
+clé étrangère : les relations de jointure viennent d’une table de correspondance dans le script.
+La connexion se configure avec les variables habituelles `PGHOST`, `PGPORT`, `PGUSER`,
+`PGPASSWORD` et `PGDATABASE`.
+
+Vérifiez la qualité du code avant de committer :
+
+```sh
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
 ```
