@@ -108,9 +108,65 @@ It reads the catalog (tables, columns, row counts, sizes, `pg_stats`, indexes) w
 the database and writes `context/schema_stats.json` (complete, structured) and
 `context/schema_stats.md` (compact text for LLM prompts). Next to the `pg_stats` planner estimates,
 it computes exact distinct counts and NULL fractions with full scans (about 2 minutes; skip with
-`--no-exact`) without altering `pg_stats`. The JOB schema declares no foreign keys,
+`--no-exact`) without altering `pg_stats`. `context/schema_stats_pgstats.md` is the same text with
+the `pg_stats` estimates only. Both files give the longest value of each text column and flag the
+columns that cannot be B-tree indexed (values above the 2704-byte entry limit), so every LLM sees
+this constraint. The JOB schema declares no foreign keys,
 so join relations come from a mapping in the script. Override the connection with the usual
 `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` and `PGDATABASE` variables.
+
+## Ask an LLM for indexes
+
+`scripts/recommend_indexes.py` sends the context and the 113 queries to an LLM and asks for at
+most 20 B-tree indexes. Three backends are available:
+
+- `claude-cli` (default): Claude Code in print mode (`claude -p`) with `claude-sonnet-5-5`, using
+  the Claude subscription Claude Code is logged in with. Tools are disabled and the call runs in an
+  empty directory, so the model only sees the prompt.
+- `ollama`: a local model, free (default `qwen2.5-coder:7b`, install it with
+  `ollama pull qwen2.5-coder:7b`). Stopping PostgreSQL (`docker compose stop`) frees memory.
+- `api`: the Anthropic API, billed per token to `ANTHROPIC_API_KEY`.
+
+```sh
+uv run scripts/recommend_indexes.py --dry-run            # write the prompt only, no model call
+uv run scripts/recommend_indexes.py                       # claude -p, exact statistics, budget 20
+uv run scripts/recommend_indexes.py --stats pgstats       # pg_stats estimates only
+uv run scripts/recommend_indexes.py --backend ollama      # local model
+```
+
+The answer (indexes, targeted queries, rationales, token usage) is saved in `output/llm/`, and the
+validated configuration in `configs/llm/<run>.sql`. An answer with unknown tables or columns, or
+more indexes than the budget, is rejected and no SQL is written.
+
+## Benchmark an index configuration
+
+`scripts/benchmark.py` drops every secondary index (primary keys are kept), creates the indexes of
+the configuration, runs `ANALYZE`, then runs each query once to warm the cache and three timed
+times (5-minute timeout). An index that cannot be built is reported and skipped. Results go to
+`output/bench/<label>.csv` and `.json`.
+
+```sh
+uv run scripts/benchmark.py pk                            # primary keys only
+uv run scripts/benchmark.py fkindexes.sql                 # JOB foreign-key indexes
+uv run scripts/benchmark.py configs/llm/<run>.sql         # an LLM configuration
+```
+
+`output/` and `configs/` hold generated results and are not versioned (only their folders are).
+
+## Compare the results
+
+`scripts/compare.py` reads the benchmark summaries and compares them with a baseline
+(`fkindexes` by default, else `pk`). The speedup of a query is baseline time / configuration time.
+For each configuration it reports the total time, the total and geometric-mean speedups (the
+geometric mean gives every query the same weight), the queries improved or regressed beyond ±10 %,
+the timeouts, and the number, size, build time and failures of the indexes. It writes
+`output/compare/summary.md`, `per_query.csv` and charts (`totals.png`, `speedups.png`,
+`scatter_<label>.png`).
+
+```sh
+uv run scripts/compare.py                                 # every result in output/bench/
+uv run scripts/compare.py pk fkindexes <label> --baseline pk
+```
 
 Check code quality before committing:
 
@@ -234,10 +290,68 @@ Le script lit le catalogue (tables, colonnes, nombres de lignes, tailles, `pg_st
 modifier la base et écrit `context/schema_stats.json` (complet, structuré) et
 `context/schema_stats.md` (texte compact pour les prompts du LLM). En plus des estimations de
 `pg_stats`, il calcule le nombre exact de valeurs distinctes et la part de NULL par parcours complet
-(environ 2 minutes ; option `--no-exact` pour l’éviter) sans modifier `pg_stats`. Le schéma JOB ne déclare aucune
+(environ 2 minutes ; option `--no-exact` pour l’éviter) sans modifier `pg_stats`.
+`context/schema_stats_pgstats.md` contient le même texte avec les seules estimations de `pg_stats`.
+Les deux fichiers donnent la plus longue valeur de chaque colonne texte et signalent les colonnes
+impossibles à indexer en B-tree (valeurs au-delà de la limite de 2704 octets par entrée) : tous
+les LLM voient donc cette contrainte. Le schéma JOB ne déclare aucune
 clé étrangère : les relations de jointure viennent d’une table de correspondance dans le script.
 La connexion se configure avec les variables habituelles `PGHOST`, `PGPORT`, `PGUSER`,
 `PGPASSWORD` et `PGDATABASE`.
+
+### Demander des index à un LLM
+
+`scripts/recommend_indexes.py` envoie le contexte et les 113 requêtes à un LLM et demande au plus
+20 index B-tree. Trois backends sont disponibles :
+
+- `claude-cli` (par défaut) : Claude Code en mode non interactif (`claude -p`) avec
+  `claude-sonnet-5-5`, via l’abonnement Claude connecté à Claude Code. Les outils sont désactivés
+  et l’appel s’exécute dans un dossier vide : le modèle ne voit que le prompt.
+- `ollama` : un modèle local, gratuit (par défaut `qwen2.5-coder:7b`, à installer avec
+  `ollama pull qwen2.5-coder:7b`). Arrêter PostgreSQL (`docker compose stop`) libère de la mémoire.
+- `api` : l’API Anthropic, facturée au token via `ANTHROPIC_API_KEY`.
+
+```sh
+uv run scripts/recommend_indexes.py --dry-run            # écrit seulement le prompt, sans appel
+uv run scripts/recommend_indexes.py                       # claude -p, statistiques exactes, budget 20
+uv run scripts/recommend_indexes.py --stats pgstats       # estimations pg_stats seulement
+uv run scripts/recommend_indexes.py --backend ollama      # modèle local
+```
+
+La réponse (index, requêtes visées, justifications, tokens consommés) est enregistrée dans
+`output/llm/`, et la configuration validée dans `configs/llm/<run>.sql`. Une réponse avec des
+tables ou colonnes inconnues, ou plus d’index que le budget, est rejetée et aucun SQL n’est écrit.
+
+### Mesurer une configuration d’index
+
+`scripts/benchmark.py` supprime tous les index secondaires (les clés primaires sont conservées),
+crée les index de la configuration, lance `ANALYZE`, puis exécute chaque requête une fois pour
+chauffer le cache et trois fois chronométrées (délai maximal de 5 minutes). Un index impossible à
+créer est signalé puis ignoré. Les résultats sont écrits dans `output/bench/<label>.csv` et `.json`.
+
+```sh
+uv run scripts/benchmark.py pk                            # clés primaires seulement
+uv run scripts/benchmark.py fkindexes.sql                 # index de clés étrangères de JOB
+uv run scripts/benchmark.py configs/llm/<run>.sql         # une configuration du LLM
+```
+
+`output/` et `configs/` contiennent des résultats générés et ne sont pas versionnés (seuls leurs
+dossiers le sont).
+
+### Comparer les résultats
+
+`scripts/compare.py` lit les résumés des benchmarks et les compare à une référence (`fkindexes` par
+défaut, sinon `pk`). L’accélération d’une requête vaut temps de référence / temps de la
+configuration. Pour chaque configuration, il donne le temps total, l’accélération totale et sa
+moyenne géométrique (qui donne le même poids à chaque requête), les requêtes accélérées ou ralenties
+de plus de ±10 %, les timeouts, ainsi que le nombre, la taille, le temps de construction et les
+échecs des index. Il écrit `output/compare/summary.md`, `per_query.csv` et des graphiques
+(`totals.png`, `speedups.png`, `scatter_<label>.png`).
+
+```sh
+uv run scripts/compare.py                                 # tous les résultats de output/bench/
+uv run scripts/compare.py pk fkindexes <label> --baseline pk
+```
 
 Vérifiez la qualité du code avant de committer :
 

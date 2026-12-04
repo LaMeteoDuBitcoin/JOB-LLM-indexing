@@ -15,11 +15,13 @@
             "n_distinct": 901343,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 1.0,
+            "correlation": 0.9999949,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "person_id",
@@ -27,14 +29,21 @@
           "not_null": true,
           "references": "name.id",
           "stats": {
-            "n_distinct": 398734,
+            "n_distinct": 372081,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.03195503,
-            "most_common": []
+            "correlation": 0.030178271,
+            "most_common": [
+              {
+                "value": "1438831",
+                "frequency": 0.00016666666
+              }
+            ]
           },
           "exact_distinct": 588222,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "name",
@@ -42,35 +51,37 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 497061,
+            "n_distinct": 494762,
             "null_frac": 0.0,
             "avg_width": 16,
-            "correlation": 0.4824092,
+            "correlation": 0.48293257,
             "most_common": [
               {
-                "value": "Chris",
-                "frequency": 0.00033333333
-              },
-              {
-                "value": "Bill",
+                "value": "Tony",
                 "frequency": 0.0003
               },
               {
-                "value": "Jay",
+                "value": "Matt",
                 "frequency": 0.00026666667
+              },
+              {
+                "value": "Bill",
+                "frequency": 0.00023333334
               },
               {
                 "value": "Bob",
                 "frequency": 0.00023333334
               },
               {
-                "value": "Charlie",
-                "frequency": 0.00023333334
+                "value": "Brad",
+                "frequency": 0.0002
               }
             ]
           },
           "exact_distinct": 810620,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 218,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_index",
@@ -78,19 +89,16 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 1,
-            "null_frac": 0.99993336,
-            "avg_width": 2,
-            "correlation": 1.0,
-            "most_common": [
-              {
-                "value": "I",
-                "frequency": 6.666667e-05
-              }
-            ]
+            "n_distinct": 0,
+            "null_frac": 1.0,
+            "avg_width": 0,
+            "correlation": null,
+            "most_common": []
           },
           "exact_distinct": 5,
-          "exact_null_frac": 0.9999811392555331
+          "exact_null_frac": 0.9999811392555331,
+          "max_bytes": 3,
+          "too_long_for_btree": 0
         },
         {
           "name": "name_pcode_cf",
@@ -98,35 +106,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 12239,
+            "n_distinct": 12344,
             "null_frac": 3.3333334e-05,
             "avg_width": 5,
-            "correlation": 0.47989455,
+            "correlation": 0.480194,
             "most_common": [
               {
                 "value": "A5362",
-                "frequency": 0.0033
-              },
-              {
-                "value": "M6352",
-                "frequency": 0.0025333334
+                "frequency": 0.0029333334
               },
               {
                 "value": "J5252",
-                "frequency": 0.0019
+                "frequency": 0.0029333334
               },
               {
-                "value": "G5242",
-                "frequency": 0.0017
+                "value": "M6352",
+                "frequency": 0.0023333333
               },
               {
-                "value": "P3625",
+                "value": "M2",
+                "frequency": 0.0022333334
+              },
+              {
+                "value": "C6325",
                 "frequency": 0.0017
               }
             ]
           },
           "exact_distinct": 22017,
-          "exact_null_frac": 0.00012093065569929173
+          "exact_null_frac": 0.00012093065569929173,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "name_pcode_nf",
@@ -134,35 +144,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 10551,
-            "null_frac": 0.11913333,
+            "n_distinct": 10502,
+            "null_frac": 0.1188,
             "avg_width": 5,
-            "correlation": 0.03034378,
+            "correlation": 0.024143655,
             "most_common": [
               {
                 "value": "C6231",
-                "frequency": 0.0043
+                "frequency": 0.0049666665
               },
               {
                 "value": "A4253",
-                "frequency": 0.004
+                "frequency": 0.0041333335
               },
               {
                 "value": "R1632",
-                "frequency": 0.0036
+                "frequency": 0.0034333332
               },
               {
                 "value": "C6235",
-                "frequency": 0.0035333333
+                "frequency": 0.0034
               },
               {
                 "value": "A5362",
-                "frequency": 0.0033333334
+                "frequency": 0.0033
               }
             ]
           },
           "exact_distinct": 21138,
-          "exact_null_frac": 0.12122798978857108
+          "exact_null_frac": 0.12122798978857108,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "surname_pcode",
@@ -170,35 +182,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 2611,
-            "null_frac": 0.31006667,
+            "n_distinct": 2614,
+            "null_frac": 0.30833334,
             "avg_width": 4,
-            "correlation": 0.5500302,
+            "correlation": 0.54824513,
             "most_common": [
               {
                 "value": "R2",
-                "frequency": 0.0066333334
-              },
-              {
-                "value": "M2",
-                "frequency": 0.0050333333
+                "frequency": 0.007333333
               },
               {
                 "value": "S53",
-                "frequency": 0.0049666665
-              },
-              {
-                "value": "B65",
-                "frequency": 0.0048666666
+                "frequency": 0.005266667
               },
               {
                 "value": "J52",
-                "frequency": 0.0047333334
+                "frequency": 0.0048666666
+              },
+              {
+                "value": "M2",
+                "frequency": 0.0047
+              },
+              {
+                "value": "B65",
+                "frequency": 0.0044333334
               }
             ]
           },
           "exact_distinct": 4312,
-          "exact_null_frac": 0.31092048199187217
+          "exact_null_frac": 0.31092048199187217,
+          "max_bytes": 4,
+          "too_long_for_btree": 0
         },
         {
           "name": "md5sum",
@@ -206,21 +220,17 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 497061,
+            "n_distinct": 494762,
             "null_frac": 0.0,
             "avg_width": 33,
-            "correlation": -0.0026492735,
+            "correlation": 0.0064339456,
             "most_common": [
               {
-                "value": "944facfeb153b4f01916a0f166fcc315",
-                "frequency": 0.00033333333
-              },
-              {
-                "value": "d92c25d41fcd9f8ab35545ef34b1e7ed",
+                "value": "eee7ac208064d408e84ab5e26d24b278",
                 "frequency": 0.0003
               },
               {
-                "value": "4d0fef3280b8c1356077de7363a8b893",
+                "value": "7c1f90bd9bdc70cc059640a7a6209389",
                 "frequency": 0.00026666667
               },
               {
@@ -228,13 +238,19 @@
                 "frequency": 0.00023333334
               },
               {
-                "value": "ea2bfa79cd221f1e88a9bf39ea155cd8",
+                "value": "d92c25d41fcd9f8ab35545ef34b1e7ed",
                 "frequency": 0.00023333334
+              },
+              {
+                "value": "40687c8206d15373954d8b27c6724f62",
+                "frequency": 0.0002
               }
             ]
           },
           "exact_distinct": 810625,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 32,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -268,11 +284,13 @@
             "n_distinct": 361472,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.98347497,
+            "correlation": 0.9836095,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -280,27 +298,21 @@
           "not_null": true,
           "references": "title.id",
           "stats": {
-            "n_distinct": 143658,
+            "n_distinct": 140282,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.86945015,
+            "correlation": 0.8687549,
             "most_common": [
               {
                 "value": "0",
-                "frequency": 0.00033333333
-              },
-              {
-                "value": "1909637",
-                "frequency": 0.00016666666
-              },
-              {
-                "value": "2035616",
-                "frequency": 0.00016666666
+                "frequency": 0.00036666667
               }
             ]
           },
           "exact_distinct": 205631,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "title",
@@ -308,19 +320,29 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 252577,
+            "n_distinct": 258942,
             "null_frac": 0.0,
             "avg_width": 21,
-            "correlation": 0.11493598,
+            "correlation": 0.12026016,
             "most_common": [
               {
-                "value": "The Storm",
+                "value": "Love",
+                "frequency": 0.0002
+              },
+              {
+                "value": "Forbidden Love",
+                "frequency": 0.00016666666
+              },
+              {
+                "value": "Vengeance",
                 "frequency": 0.00016666666
               }
             ]
           },
           "exact_distinct": 313624,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 564,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_index",
@@ -328,27 +350,29 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 8,
-            "null_frac": 0.99263334,
+            "n_distinct": 7,
+            "null_frac": 0.99163336,
             "avg_width": 2,
-            "correlation": 0.39254004,
+            "correlation": 0.5759658,
             "most_common": [
               {
                 "value": "I",
-                "frequency": 0.0047
+                "frequency": 0.0054
               },
               {
                 "value": "II",
-                "frequency": 0.0021333334
+                "frequency": 0.0024
               },
               {
                 "value": "III",
-                "frequency": 0.00036666667
+                "frequency": 0.0004
               }
             ]
           },
           "exact_distinct": 12,
-          "exact_null_frac": 0.9917559313031161
+          "exact_null_frac": 0.9917559313031161,
+          "max_bytes": 4,
+          "too_long_for_btree": 0
         },
         {
           "name": "kind_id",
@@ -359,32 +383,34 @@
             "n_distinct": 6,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.49834174,
+            "correlation": 0.49388245,
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.8108
+                "frequency": 0.81083333
               },
               {
                 "value": "3",
-                "frequency": 0.074266665
+                "frequency": 0.0751
               },
               {
                 "value": "2",
-                "frequency": 0.056833334
+                "frequency": 0.05556667
               },
               {
                 "value": "4",
-                "frequency": 0.0368
+                "frequency": 0.038566668
               },
               {
                 "value": "6",
-                "frequency": 0.013233333
+                "frequency": 0.012133333
               }
             ]
           },
           "exact_distinct": 6,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "production_year",
@@ -393,34 +419,36 @@
           "references": null,
           "stats": {
             "n_distinct": 124,
-            "null_frac": 0.008433334,
+            "null_frac": 0.0084,
             "avg_width": 4,
-            "correlation": -0.09291125,
+            "correlation": -0.0878081,
             "most_common": [
               {
-                "value": "2009",
-                "frequency": 0.0243
-              },
-              {
                 "value": "2008",
-                "frequency": 0.023333333
+                "frequency": 0.024366667
               },
               {
-                "value": "2007",
-                "frequency": 0.021933334
+                "value": "2009",
+                "frequency": 0.023666667
               },
               {
                 "value": "2010",
-                "frequency": 0.0206
+                "frequency": 0.021866666
               },
               {
                 "value": "2006",
-                "frequency": 0.020566666
+                "frequency": 0.021466667
+              },
+              {
+                "value": "2007",
+                "frequency": 0.0203
               }
             ]
           },
           "exact_distinct": 128,
-          "exact_null_frac": 0.008387924929178503
+          "exact_null_frac": 0.008387924929178503,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "phonetic_code",
@@ -428,35 +456,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 12266,
-            "null_frac": 0.014733333,
+            "n_distinct": 12218,
+            "null_frac": 0.0135,
             "avg_width": 5,
-            "correlation": 0.14941482,
+            "correlation": 0.14765057,
             "most_common": [
               {
-                "value": "A5625",
+                "value": "U5343",
+                "frequency": 0.0022
+              },
+              {
+                "value": "S3652",
                 "frequency": 0.0020666667
               },
               {
                 "value": "A1536",
-                "frequency": 0.0018666667
+                "frequency": 0.0016666667
               },
               {
-                "value": "U5343",
-                "frequency": 0.0018666667
+                "value": "A5625",
+                "frequency": 0.0016333334
               },
               {
-                "value": "S3652",
-                "frequency": 0.0018333333
-              },
-              {
-                "value": "A3153",
-                "frequency": 0.0014666667
+                "value": "S2532",
+                "frequency": 0.0013333333
               }
             ]
           },
           "exact_distinct": 20013,
-          "exact_null_frac": 0.014369024433427802
+          "exact_null_frac": 0.014369024433427802,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "episode_of_id",
@@ -464,23 +494,29 @@
           "not_null": false,
           "references": "title.id",
           "stats": {
-            "n_distinct": 271,
-            "null_frac": 0.99193335,
+            "n_distinct": 240,
+            "null_frac": 0.9922,
             "avg_width": 4,
-            "correlation": 0.16733536,
+            "correlation": 0.048449386,
             "most_common": [
               {
-                "value": "5591",
-                "frequency": 0.0003
+                "value": "4243",
+                "frequency": 0.0004
               },
               {
-                "value": "14138",
-                "frequency": 0.00026666667
+                "value": "8274",
+                "frequency": 0.00023333334
+              },
+              {
+                "value": "20079",
+                "frequency": 0.00023333334
               }
             ]
           },
           "exact_distinct": 754,
-          "exact_null_frac": 0.9920436437677054
+          "exact_null_frac": 0.9920436437677054,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "season_nr",
@@ -488,27 +524,25 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 20,
-            "null_frac": 0.9928,
+            "n_distinct": 18,
+            "null_frac": 0.9931667,
             "avg_width": 4,
-            "correlation": 0.42983603,
+            "correlation": 0.4306055,
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.0049666665
+                "frequency": 0.004466667
               },
               {
                 "value": "2",
-                "frequency": 0.00056666665
-              },
-              {
-                "value": "3",
-                "frequency": 0.00033333333
+                "frequency": 0.00063333334
               }
             ]
           },
           "exact_distinct": 40,
-          "exact_null_frac": 0.9927601584631728
+          "exact_null_frac": 0.9927601584631728,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "episode_nr",
@@ -516,35 +550,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 58,
-            "null_frac": 0.9928667,
+            "n_distinct": 54,
+            "null_frac": 0.9932,
             "avg_width": 4,
-            "correlation": 0.041798018,
+            "correlation": 0.061506387,
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.00073333335
-              },
-              {
-                "value": "3",
-                "frequency": 0.00063333334
-              },
-              {
-                "value": "6",
-                "frequency": 0.00053333334
+                "frequency": 0.00076666666
               },
               {
                 "value": "2",
-                "frequency": 0.00043333333
+                "frequency": 0.0005
               },
               {
-                "value": "7",
-                "frequency": 0.00043333333
+                "value": "3",
+                "frequency": 0.0005
+              },
+              {
+                "value": "5",
+                "frequency": 0.0005
+              },
+              {
+                "value": "6",
+                "frequency": 0.0004
               }
             ]
           },
           "exact_distinct": 162,
-          "exact_null_frac": 0.9928265536473088
+          "exact_null_frac": 0.9928265536473088,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "note",
@@ -552,35 +588,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 1269,
-            "null_frac": 0.08026667,
+            "n_distinct": 1268,
+            "null_frac": 0.07766667,
             "avg_width": 22,
-            "correlation": 0.06661595,
+            "correlation": 0.067130975,
             "most_common": [
               {
                 "value": "(Italy)",
-                "frequency": 0.10976667
+                "frequency": 0.11253333
               },
               {
                 "value": "(International: English title)",
-                "frequency": 0.09386667
+                "frequency": 0.0881
               },
               {
                 "value": "(West Germany)",
-                "frequency": 0.070266664
+                "frequency": 0.0714
               },
               {
                 "value": "(Germany)",
-                "frequency": 0.06333333
+                "frequency": 0.0662
               },
               {
                 "value": "(USA)",
-                "frequency": 0.047266666
+                "frequency": 0.045
               }
             ]
           },
           "exact_distinct": 3360,
-          "exact_null_frac": 0.07737252124645888
+          "exact_null_frac": 0.07737252124645888,
+          "max_bytes": 72,
+          "too_long_for_btree": 0
         },
         {
           "name": "md5sum",
@@ -588,14 +626,16 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 331493,
+            "n_distinct": 333152,
             "null_frac": 0.0,
             "avg_width": 33,
-            "correlation": 0.0064800247,
+            "correlation": 0.0032612707,
             "most_common": []
           },
           "exact_distinct": 346289,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 32,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -622,7 +662,7 @@
     },
     {
       "name": "cast_info",
-      "rows": 35384192,
+      "rows": 36279716,
       "data_bytes": 2070282240,
       "total_bytes": 4070072320,
       "columns": [
@@ -632,14 +672,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 35384192,
+            "n_distinct": 36279716,
             "null_frac": 0.0,
             "avg_width": 4,
             "correlation": 1.0,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "person_id",
@@ -647,35 +689,37 @@
           "not_null": true,
           "references": "name.id",
           "stats": {
-            "n_distinct": 72054,
+            "n_distinct": 71628,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.70148623,
+            "correlation": 0.7000828,
             "most_common": [
               {
                 "value": "95397",
-                "frequency": 0.00056666665
+                "frequency": 0.0006
               },
               {
-                "value": "812563",
-                "frequency": 0.00043333333
+                "value": "1737040",
+                "frequency": 0.00046666668
               },
               {
-                "value": "175411",
-                "frequency": 0.0004
+                "value": "2411392",
+                "frequency": 0.00033333333
               },
               {
-                "value": "1327142",
-                "frequency": 0.00036666667
+                "value": "3005042",
+                "frequency": 0.00033333333
               },
               {
-                "value": "2644891",
-                "frequency": 0.00036666667
+                "value": "2123899",
+                "frequency": 0.00026666667
               }
             ]
           },
           "exact_distinct": 4051810,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -683,14 +727,16 @@
           "not_null": true,
           "references": "title.id",
           "stats": {
-            "n_distinct": 910160,
+            "n_distinct": 1061634,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": -0.012897694,
+            "correlation": 0.0034706462,
             "most_common": []
           },
           "exact_distinct": 2331601,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "person_role_id",
@@ -698,35 +744,37 @@
           "not_null": false,
           "references": "char_name.id",
           "stats": {
-            "n_distinct": 22854,
-            "null_frac": 0.51426667,
+            "n_distinct": 22516,
+            "null_frac": 0.51033336,
             "avg_width": 4,
-            "correlation": 0.43046343,
+            "correlation": 0.42974082,
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.0364
+                "frequency": 0.036466666
               },
               {
                 "value": "4463",
-                "frequency": 0.018366667
+                "frequency": 0.017933333
               },
               {
                 "value": "53",
-                "frequency": 0.008133333
+                "frequency": 0.0076666665
               },
               {
                 "value": "135671",
-                "frequency": 0.0024666667
+                "frequency": 0.0027
               },
               {
-                "value": "2292",
-                "frequency": 0.0015
+                "value": "436",
+                "frequency": 0.0021333334
               }
             ]
           },
           "exact_distinct": 3140339,
-          "exact_null_frac": 0.5151927980818194
+          "exact_null_frac": 0.5151927980818194,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "note",
@@ -734,35 +782,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 3812,
-            "null_frac": 0.6046,
+            "n_distinct": 3735,
+            "null_frac": 0.6163333,
             "avg_width": 18,
-            "correlation": 0.048867214,
+            "correlation": 0.046212558,
             "most_common": [
               {
                 "value": "(producer)",
-                "frequency": 0.040033333
+                "frequency": 0.036666665
               },
               {
                 "value": "(executive producer)",
-                "frequency": 0.027966667
-              },
-              {
-                "value": "(voice)",
-                "frequency": 0.02
+                "frequency": 0.025266666
               },
               {
                 "value": "(writer)",
-                "frequency": 0.019333333
+                "frequency": 0.019933334
+              },
+              {
+                "value": "(voice)",
+                "frequency": 0.018566666
               },
               {
                 "value": "(uncredited)",
-                "frequency": 0.0183
+                "frequency": 0.016833333
               }
             ]
           },
           "exact_distinct": 715571,
-          "exact_null_frac": 0.6071913454965553
+          "exact_null_frac": 0.6071913454965553,
+          "max_bytes": 922,
+          "too_long_for_btree": 0
         },
         {
           "name": "nr_order",
@@ -770,35 +820,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 144,
-            "null_frac": 0.70283335,
+            "n_distinct": 140,
+            "null_frac": 0.7009,
             "avg_width": 4,
-            "correlation": 0.005020589,
+            "correlation": 0.020055916,
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.0362
+                "frequency": 0.036666665
               },
               {
                 "value": "2",
-                "frequency": 0.0251
+                "frequency": 0.0262
               },
               {
                 "value": "3",
-                "frequency": 0.0222
+                "frequency": 0.0221
               },
               {
                 "value": "4",
-                "frequency": 0.019433333
+                "frequency": 0.019833334
               },
               {
                 "value": "5",
-                "frequency": 0.0182
+                "frequency": 0.017566666
               }
             ]
           },
           "exact_distinct": 1094,
-          "exact_null_frac": 0.7024478909040264
+          "exact_null_frac": 0.7024478909040264,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "role_id",
@@ -813,28 +865,30 @@
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.34936666
+                "frequency": 0.34993333
               },
               {
                 "value": "2",
-                "frequency": 0.20433334
+                "frequency": 0.2086
               },
               {
                 "value": "10",
-                "frequency": 0.11936667
+                "frequency": 0.1163
               },
               {
                 "value": "3",
-                "frequency": 0.1112
+                "frequency": 0.10713334
               },
               {
                 "value": "4",
-                "frequency": 0.0782
+                "frequency": 0.075666666
               }
             ]
           },
           "exact_distinct": 11,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         }
       ],
       "indexes": [
@@ -873,7 +927,7 @@
     },
     {
       "name": "char_name",
-      "rows": 3140425,
+      "rows": 3140350,
       "data_bytes": 298582016,
       "total_bytes": 390742016,
       "columns": [
@@ -883,14 +937,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 3140425,
+            "n_distinct": 3140350,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.99900913,
+            "correlation": 0.99901575,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "name",
@@ -898,14 +954,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 3140425,
+            "n_distinct": 3140350,
             "null_frac": 0.0,
             "avg_width": 16,
-            "correlation": 0.027410483,
+            "correlation": 0.020508718,
             "most_common": []
           },
           "exact_distinct": 3139743,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 478,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_index",
@@ -913,14 +971,16 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 105,
-            "null_frac": 0.9999667,
-            "avg_width": 2,
+            "n_distinct": 0,
+            "null_frac": 1.0,
+            "avg_width": 0,
             "correlation": null,
             "most_common": []
           },
           "exact_distinct": 6,
-          "exact_null_frac": 0.9999910837651604
+          "exact_null_frac": 0.9999910837651604,
+          "max_bytes": 2,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_id",
@@ -935,7 +995,9 @@
             "most_common": []
           },
           "exact_distinct": 0,
-          "exact_null_frac": 1.0
+          "exact_null_frac": 1.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "name_pcode_nf",
@@ -943,35 +1005,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 12271,
+            "n_distinct": 12398,
             "null_frac": 0.00026666667,
             "avg_width": 5,
-            "correlation": 0.0318597,
+            "correlation": 0.023224538,
             "most_common": [
               {
                 "value": "H5241",
-                "frequency": 0.026566667
+                "frequency": 0.0252
               },
               {
                 "value": "H6241",
-                "frequency": 0.009333333
-              },
-              {
-                "value": "P6126",
-                "frequency": 0.0030333332
+                "frequency": 0.0101
               },
               {
                 "value": "D3231",
-                "frequency": 0.0025
+                "frequency": 0.0034666667
+              },
+              {
+                "value": "P6126",
+                "frequency": 0.0031
               },
               {
                 "value": "I5212",
-                "frequency": 0.0020666667
+                "frequency": 0.0023666667
               }
             ]
           },
           "exact_distinct": 23076,
-          "exact_null_frac": 0.00015539723577617792
+          "exact_null_frac": 0.00015539723577617792,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "surname_pcode",
@@ -979,35 +1043,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 5008,
-            "null_frac": 0.15003334,
+            "n_distinct": 4974,
+            "null_frac": 0.15706667,
             "avg_width": 4,
-            "correlation": 0.03196692,
+            "correlation": 0.042049743,
             "most_common": [
               {
                 "value": "M5",
-                "frequency": 0.008166667
-              },
-              {
-                "value": "R2",
-                "frequency": 0.005
-              },
-              {
-                "value": "G64",
-                "frequency": 0.0043
+                "frequency": 0.0079
               },
               {
                 "value": "M2",
-                "frequency": 0.0043
+                "frequency": 0.0046333335
               },
               {
                 "value": "M36",
-                "frequency": 0.0042333333
+                "frequency": 0.0042666667
+              },
+              {
+                "value": "S5",
+                "frequency": 0.0042
+              },
+              {
+                "value": "R2",
+                "frequency": 0.0040666666
               }
             ]
           },
           "exact_distinct": 17198,
-          "exact_null_frac": 0.14988190765391884
+          "exact_null_frac": 0.14988190765391884,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "md5sum",
@@ -1015,14 +1081,16 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 3140425,
+            "n_distinct": 3140350,
             "null_frac": 0.0,
             "avg_width": 33,
-            "correlation": -0.005262964,
+            "correlation": 0.0098670665,
             "most_common": []
           },
           "exact_distinct": 3140339,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 32,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1054,7 +1122,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "kind",
@@ -1069,7 +1139,9 @@
             "most_common": []
           },
           "exact_distinct": 4,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 17,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1102,11 +1174,13 @@
             "n_distinct": 234997,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.8937097,
+            "correlation": 0.8899488,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "name",
@@ -1114,31 +1188,37 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 208079,
+            "n_distinct": 208271,
             "null_frac": 0.0,
             "avg_width": 19,
-            "correlation": -0.0062806844,
+            "correlation": -0.0030389412,
             "most_common": [
               {
                 "value": "Sony Pictures Releasing",
-                "frequency": 0.00033333333
+                "frequency": 0.0004
               },
               {
                 "value": "Universal Pictures International (UPI)",
-                "frequency": 0.00023333334
+                "frequency": 0.00026666667
+              },
+              {
+                "value": "Walt Disney Studios Motion Pictures",
+                "frequency": 0.00026666667
               },
               {
                 "value": "United International Pictures (UIP)",
-                "frequency": 0.0002
+                "frequency": 0.00023333334
               },
               {
-                "value": "Nickelodeon",
-                "frequency": 0.00016666666
+                "value": "AXN",
+                "frequency": 0.0002
               }
             ]
           },
           "exact_distinct": 224385,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 176,
+          "too_long_for_btree": 0
         },
         {
           "name": "country_code",
@@ -1146,35 +1226,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 161,
-            "null_frac": 0.10073333,
+            "n_distinct": 162,
+            "null_frac": 0.1022,
             "avg_width": 5,
-            "correlation": 0.20797777,
+            "correlation": 0.20842053,
             "most_common": [
               {
                 "value": "[us]",
-                "frequency": 0.35906667
+                "frequency": 0.36263335
               },
               {
                 "value": "[gb]",
-                "frequency": 0.071433336
+                "frequency": 0.06776667
               },
               {
                 "value": "[fr]",
-                "frequency": 0.044166666
+                "frequency": 0.043
               },
               {
                 "value": "[ca]",
-                "frequency": 0.0431
+                "frequency": 0.041333333
               },
               {
                 "value": "[de]",
-                "frequency": 0.041033335
+                "frequency": 0.040933333
               }
             ]
           },
           "exact_distinct": 215,
-          "exact_null_frac": 0.10180555496453148
+          "exact_null_frac": 0.10180555496453148,
+          "max_bytes": 6,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_id",
@@ -1189,7 +1271,9 @@
             "most_common": []
           },
           "exact_distinct": 0,
-          "exact_null_frac": 1.0
+          "exact_null_frac": 1.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "name_pcode_nf",
@@ -1197,35 +1281,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 11368,
-            "null_frac": 0.0002,
+            "n_distinct": 11332,
+            "null_frac": 0.0001,
             "avg_width": 5,
-            "correlation": -0.006863106,
+            "correlation": -0.0040559014,
             "most_common": [
               {
                 "value": "P6325",
-                "frequency": 0.0042666667
-              },
-              {
-                "value": "L2145",
-                "frequency": 0.0035
-              },
-              {
-                "value": "I5365",
-                "frequency": 0.0028333333
+                "frequency": 0.0039333333
               },
               {
                 "value": "P6323",
-                "frequency": 0.0028
+                "frequency": 0.0033
+              },
+              {
+                "value": "L2145",
+                "frequency": 0.0030666667
               },
               {
                 "value": "U5162",
-                "frequency": 0.0027
+                "frequency": 0.0028333333
+              },
+              {
+                "value": "A5625",
+                "frequency": 0.0022
               }
             ]
           },
           "exact_distinct": 18486,
-          "exact_null_frac": 0.0001531934450227368
+          "exact_null_frac": 0.0001531934450227368,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "name_pcode_sf",
@@ -1233,35 +1319,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 10600,
-            "null_frac": 0.10073333,
+            "n_distinct": 10532,
+            "null_frac": 0.1022,
             "avg_width": 5,
-            "correlation": -0.005353921,
+            "correlation": -0.0049601486,
             "most_common": [
               {
                 "value": "P6325",
-                "frequency": 0.004033333
-              },
-              {
-                "value": "L2145",
-                "frequency": 0.0031666667
+                "frequency": 0.0035666667
               },
               {
                 "value": "P6323",
-                "frequency": 0.0025666666
+                "frequency": 0.0029666666
+              },
+              {
+                "value": "L2145",
+                "frequency": 0.0027666667
               },
               {
                 "value": "U5162",
-                "frequency": 0.0024666667
+                "frequency": 0.0027666667
               },
               {
-                "value": "I5365",
-                "frequency": 0.0024333333
+                "value": "A5625",
+                "frequency": 0.0019666667
               }
             ]
           },
           "exact_distinct": 17446,
-          "exact_null_frac": 0.10180555496453148
+          "exact_null_frac": 0.10180555496453148,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "md5sum",
@@ -1272,11 +1360,13 @@
             "n_distinct": 234997,
             "null_frac": 0.0,
             "avg_width": 33,
-            "correlation": 0.0076440135,
+            "correlation": 0.0030177338,
             "most_common": []
           },
           "exact_distinct": 234997,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 32,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1308,7 +1398,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "kind",
@@ -1323,7 +1415,9 @@
             "most_common": []
           },
           "exact_distinct": 4,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 25,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1360,7 +1454,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -1368,14 +1464,16 @@
           "not_null": false,
           "references": "title.id",
           "stats": {
-            "n_distinct": 84618,
+            "n_distinct": 84504,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.2374147,
+            "correlation": 0.22535038,
             "most_common": []
           },
           "exact_distinct": 93514,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "subject_id",
@@ -1390,16 +1488,18 @@
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.6322
+                "frequency": 0.63353336
               },
               {
                 "value": "2",
-                "frequency": 0.3678
+                "frequency": 0.36646667
               }
             ]
           },
           "exact_distinct": 2,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "status_id",
@@ -1410,20 +1510,22 @@
             "n_distinct": 2,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.67076206,
+            "correlation": 0.67496425,
             "most_common": [
               {
                 "value": "3",
-                "frequency": 0.8166
+                "frequency": 0.82
               },
               {
                 "value": "4",
-                "frequency": 0.1834
+                "frequency": 0.18
               }
             ]
           },
           "exact_distinct": 2,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         }
       ],
       "indexes": [
@@ -1461,7 +1563,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "info",
@@ -1476,7 +1580,9 @@
             "most_common": []
           },
           "exact_distinct": 113,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 31,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1618,11 +1724,13 @@
             "n_distinct": 134170,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.994579,
+            "correlation": 0.9946281,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "keyword",
@@ -1633,11 +1741,13 @@
             "n_distinct": 134170,
             "null_frac": 0.0,
             "avg_width": 16,
-            "correlation": 0.019007703,
+            "correlation": 0.025451247,
             "most_common": []
           },
           "exact_distinct": 134170,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 74,
+          "too_long_for_btree": 0
         },
         {
           "name": "phonetic_code",
@@ -1645,35 +1755,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 10611,
-            "null_frac": 0.00026666667,
+            "n_distinct": 10508,
+            "null_frac": 0.00023333334,
             "avg_width": 5,
-            "correlation": 0.021031072,
+            "correlation": 0.028773751,
             "most_common": [
               {
                 "value": "R1652",
-                "frequency": 0.053766668
+                "frequency": 0.055666666
               },
               {
                 "value": "Y6",
-                "frequency": 0.0030666667
+                "frequency": 0.0033333334
+              },
+              {
+                "value": "B6252",
+                "frequency": 0.0022333334
+              },
+              {
+                "value": "T4252",
+                "frequency": 0.0021
               },
               {
                 "value": "S5252",
-                "frequency": 0.0023333333
-              },
-              {
-                "value": "A5625",
-                "frequency": 0.0019333333
-              },
-              {
-                "value": "E4236",
-                "frequency": 0.0019333333
+                "frequency": 0.0020666667
               }
             ]
           },
           "exact_distinct": 15481,
-          "exact_null_frac": 0.0002832227770738216
+          "exact_null_frac": 0.0002832227770738216,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1705,7 +1817,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "kind",
@@ -1720,7 +1834,9 @@
             "most_common": []
           },
           "exact_distinct": 7,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 14,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1760,7 +1876,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "link",
@@ -1775,7 +1893,9 @@
             "most_common": []
           },
           "exact_distinct": 18,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 29,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1822,11 +1942,13 @@
             "n_distinct": 2609129,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.99999994,
+            "correlation": 1.0,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -1834,14 +1956,16 @@
           "not_null": true,
           "references": "title.id",
           "stats": {
-            "n_distinct": 519795,
+            "n_distinct": 488468,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.45570734,
+            "correlation": 0.45721108,
             "most_common": []
           },
           "exact_distinct": 1087236,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "company_id",
@@ -1849,10 +1973,10 @@
           "not_null": true,
           "references": "company_name.id",
           "stats": {
-            "n_distinct": 19855,
+            "n_distinct": 19948,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.58989275,
+            "correlation": 0.59323317,
             "most_common": [
               {
                 "value": "6",
@@ -1860,24 +1984,26 @@
               },
               {
                 "value": "19",
-                "frequency": 0.0165
+                "frequency": 0.020133333
               },
               {
                 "value": "160",
-                "frequency": 0.013466666
+                "frequency": 0.0138
               },
               {
                 "value": "27",
-                "frequency": 0.010533334
+                "frequency": 0.0103
               },
               {
                 "value": "166",
-                "frequency": 0.006966667
+                "frequency": 0.0057333335
               }
             ]
           },
           "exact_distinct": 234997,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "company_type_id",
@@ -1892,16 +2018,18 @@
             "most_common": [
               {
                 "value": "2",
-                "frequency": 0.5221
+                "frequency": 0.51133335
               },
               {
                 "value": "1",
-                "frequency": 0.4779
+                "frequency": 0.48866665
               }
             ]
           },
           "exact_distinct": 2,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "note",
@@ -1909,26 +2037,26 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 5922,
-            "null_frac": 0.49626666,
+            "n_distinct": 5884,
+            "null_frac": 0.4881,
             "avg_width": 24,
-            "correlation": 0.21727382,
+            "correlation": 0.20217319,
             "most_common": [
               {
                 "value": "(in association with)",
-                "frequency": 0.007833334
+                "frequency": 0.0071333335
               },
               {
                 "value": "(co-production)",
-                "frequency": 0.0064
-              },
-              {
-                "value": "(2004) (USA) (DVD)",
-                "frequency": 0.0038
+                "frequency": 0.0063
               },
               {
                 "value": "(2005) (USA) (DVD)",
-                "frequency": 0.0035
+                "frequency": 0.0033333334
+              },
+              {
+                "value": "(participation)",
+                "frequency": 0.0032
               },
               {
                 "value": "(presents)",
@@ -1937,7 +2065,9 @@
             ]
           },
           "exact_distinct": 66450,
-          "exact_null_frac": 0.48751479899997274
+          "exact_null_frac": 0.48751479899997274,
+          "max_bytes": 208,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -1970,7 +2100,7 @@
     },
     {
       "name": "movie_info",
-      "rows": 13058660,
+      "rows": 14891951,
       "data_bytes": 1324220416,
       "total_bytes": 2047623168,
       "columns": [
@@ -1980,14 +2110,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 13058660,
+            "n_distinct": 14891951,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": -0.50000465,
+            "correlation": -0.4997651,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -1995,31 +2127,37 @@
           "not_null": true,
           "references": "title.id",
           "stats": {
-            "n_distinct": 365573,
+            "n_distinct": 371524,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.11640436,
+            "correlation": 0.11579364,
             "most_common": [
               {
-                "value": "1732333",
+                "value": "1196877",
+                "frequency": 0.00026666667
+              },
+              {
+                "value": "2222831",
+                "frequency": 0.00026666667
+              },
+              {
+                "value": "2432715",
                 "frequency": 0.00023333334
               },
               {
-                "value": "2267780",
-                "frequency": 0.00023333334
+                "value": "550482",
+                "frequency": 0.0002
               },
               {
-                "value": "2443131",
-                "frequency": 0.00023333334
-              },
-              {
-                "value": "2357447",
+                "value": "1197283",
                 "frequency": 0.0002
               }
             ]
           },
           "exact_distinct": 2468825,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "info_type_id",
@@ -2030,32 +2168,34 @@
             "n_distinct": 70,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": -0.14424561,
+            "correlation": -0.13439077,
             "most_common": [
               {
                 "value": "16",
-                "frequency": 0.20433334
+                "frequency": 0.20053333
               },
               {
                 "value": "3",
-                "frequency": 0.10626667
+                "frequency": 0.109566666
               },
               {
                 "value": "7",
-                "frequency": 0.094233334
-              },
-              {
-                "value": "8",
-                "frequency": 0.08986667
+                "frequency": 0.0948
               },
               {
                 "value": "2",
-                "frequency": 0.0892
+                "frequency": 0.089433335
+              },
+              {
+                "value": "4",
+                "frequency": 0.08866667
               }
             ]
           },
           "exact_distinct": 71,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "info",
@@ -2063,35 +2203,37 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 20484,
+            "n_distinct": 19965,
             "null_frac": 0.0,
             "avg_width": 42,
-            "correlation": -0.08992748,
+            "correlation": -0.090219714,
             "most_common": [
               {
                 "value": "Color",
-                "frequency": 0.06976666
+                "frequency": 0.070766665
               },
               {
                 "value": "English",
-                "frequency": 0.05293333
+                "frequency": 0.053833332
               },
               {
                 "value": "USA",
-                "frequency": 0.0363
+                "frequency": 0.036333334
               },
               {
                 "value": "Short",
-                "frequency": 0.025766667
+                "frequency": 0.025066666
               },
               {
                 "value": "Black and White",
-                "frequency": 0.019733334
+                "frequency": 0.019233333
               }
             ]
           },
           "exact_distinct": 2720930,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 19806,
+          "too_long_for_btree": 225
         },
         {
           "name": "note",
@@ -2099,35 +2241,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 1914,
-            "null_frac": 0.9055,
+            "n_distinct": 2024,
+            "null_frac": 0.90396667,
             "avg_width": 19,
-            "correlation": -0.078936495,
+            "correlation": -0.07063319,
             "most_common": [
               {
                 "value": "Anonymous",
-                "frequency": 0.005633333
+                "frequency": 0.006366667
               },
               {
                 "value": "(studio)",
-                "frequency": 0.0029333334
+                "frequency": 0.0028666668
               },
               {
                 "value": "(DVD premiere)",
-                "frequency": 0.0024333333
+                "frequency": 0.0026333334
               },
               {
-                "value": "(limited)",
+                "value": "(1 reel)",
+                "frequency": 0.0014666667
+              },
+              {
+                "value": "(New York City, New York)",
                 "frequency": 0.0014
-              },
-              {
-                "value": "(including commercials)",
-                "frequency": 0.0013666666
               }
             ]
           },
           "exact_distinct": 133610,
-          "exact_null_frac": 0.903140932829684
+          "exact_null_frac": 0.903140932829684,
+          "max_bytes": 387,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -2171,7 +2315,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -2179,14 +2325,16 @@
           "not_null": true,
           "references": "title.id",
           "stats": {
-            "n_distinct": 462969,
+            "n_distinct": 484822,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.99961686,
+            "correlation": 0.99981874,
             "most_common": []
           },
           "exact_distinct": 459925,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "info_type_id",
@@ -2197,28 +2345,30 @@
             "n_distinct": 4,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.3304425,
+            "correlation": 0.33236614,
             "most_common": [
               {
-                "value": "99",
-                "frequency": 0.33616668
+                "value": "100",
+                "frequency": 0.33376667
               },
               {
-                "value": "100",
-                "frequency": 0.3327
+                "value": "99",
+                "frequency": 0.3336
               },
               {
                 "value": "101",
-                "frequency": 0.33083335
+                "frequency": 0.33253333
               },
               {
                 "value": "112",
-                "frequency": 0.0003
+                "frequency": 0.0001
               }
             ]
           },
           "exact_distinct": 5,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "info",
@@ -2226,35 +2376,37 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 11164,
+            "n_distinct": 11043,
             "null_frac": 0.0,
             "avg_width": 6,
-            "correlation": -0.04912546,
+            "correlation": -0.050900776,
             "most_common": [
               {
-                "value": "5",
-                "frequency": 0.019933334
+                "value": "6",
+                "frequency": 0.019666666
               },
               {
-                "value": "6",
-                "frequency": 0.019466667
+                "value": "5",
+                "frequency": 0.019233333
               },
               {
                 "value": "7",
-                "frequency": 0.019066667
+                "frequency": 0.0172
               },
               {
                 "value": "8",
-                "frequency": 0.016433334
+                "frequency": 0.014666666
               },
               {
                 "value": "9",
-                "frequency": 0.0133
+                "frequency": 0.013666667
               }
             ]
           },
           "exact_distinct": 146245,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 10,
+          "too_long_for_btree": 0
         },
         {
           "name": "note",
@@ -2269,7 +2421,9 @@
             "most_common": []
           },
           "exact_distinct": 0,
-          "exact_null_frac": 1.0
+          "exact_null_frac": 1.0,
+          "max_bytes": null,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -2296,7 +2450,7 @@
     },
     {
       "name": "movie_keyword",
-      "rows": 4519657,
+      "rows": 4523930,
       "data_bytes": 200540160,
       "total_bytes": 378093568,
       "columns": [
@@ -2306,14 +2460,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 4519657,
+            "n_distinct": 4523930,
             "null_frac": 0.0,
             "avg_width": 4,
             "correlation": 1.0,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -2321,35 +2477,37 @@
           "not_null": true,
           "references": "title.id",
           "stats": {
-            "n_distinct": 100005,
+            "n_distinct": 98645,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.9997158,
+            "correlation": 0.9996796,
             "most_common": [
               {
-                "value": "2119236",
+                "value": "2240258",
+                "frequency": 0.0003
+              },
+              {
+                "value": "2248577",
                 "frequency": 0.00023333334
               },
               {
-                "value": "2299747",
+                "value": "2360588",
                 "frequency": 0.00023333334
               },
               {
-                "value": "2421249",
+                "value": "2379494",
                 "frequency": 0.00023333334
               },
               {
-                "value": "1783542",
-                "frequency": 0.0002
-              },
-              {
-                "value": "2020462",
+                "value": "1648171",
                 "frequency": 0.0002
               }
             ]
           },
           "exact_distinct": 476794,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "keyword_id",
@@ -2357,35 +2515,37 @@
           "not_null": true,
           "references": "keyword.id",
           "stats": {
-            "n_distinct": 14972,
+            "n_distinct": 15008,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.017073635,
+            "correlation": 0.014295499,
             "most_common": [
               {
                 "value": "335",
-                "frequency": 0.015733333
+                "frequency": 0.015466667
               },
               {
                 "value": "16264",
-                "frequency": 0.0134
+                "frequency": 0.012033333
               },
               {
                 "value": "117",
-                "frequency": 0.009566667
+                "frequency": 0.009666666
               },
               {
                 "value": "2488",
-                "frequency": 0.0076333336
+                "frequency": 0.0069
               },
               {
                 "value": "359",
-                "frequency": 0.0064333333
+                "frequency": 0.0064666667
               }
             ]
           },
           "exact_distinct": 134170,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         }
       ],
       "indexes": [
@@ -2429,7 +2589,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "movie_id",
@@ -2465,7 +2627,9 @@
             ]
           },
           "exact_distinct": 6411,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "linked_movie_id",
@@ -2501,7 +2665,9 @@
             ]
           },
           "exact_distinct": 16169,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "link_type_id",
@@ -2537,7 +2703,9 @@
             ]
           },
           "exact_distinct": 16,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         }
       ],
       "indexes": [
@@ -2570,7 +2738,7 @@
     },
     {
       "name": "name",
-      "rows": 4168552,
+      "rows": 4167508,
       "data_bytes": 455933952,
       "total_bytes": 579059712,
       "columns": [
@@ -2580,14 +2748,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 4168552,
+            "n_distinct": 4167508,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.9999995,
+            "correlation": 0.9999761,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "name",
@@ -2595,14 +2765,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 1820891,
+            "n_distinct": 1809697,
             "null_frac": 0.0,
             "avg_width": 15,
-            "correlation": 0.26218456,
+            "correlation": 0.25613126,
             "most_common": []
           },
           "exact_distinct": 3587400,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 106,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_index",
@@ -2610,35 +2782,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 76,
-            "null_frac": 0.78796667,
+            "n_distinct": 81,
+            "null_frac": 0.7867,
             "avg_width": 2,
-            "correlation": 0.16456214,
+            "correlation": 0.1546858,
             "most_common": [
               {
                 "value": "I",
-                "frequency": 0.064833336
+                "frequency": 0.0624
               },
               {
                 "value": "II",
-                "frequency": 0.0534
+                "frequency": 0.056033332
               },
               {
                 "value": "III",
-                "frequency": 0.0236
+                "frequency": 0.0251
               },
               {
                 "value": "IV",
-                "frequency": 0.013866667
+                "frequency": 0.0137
               },
               {
                 "value": "V",
-                "frequency": 0.0095
+                "frequency": 0.010666667
               }
             ]
           },
           "exact_distinct": 179,
-          "exact_null_frac": 0.7866752441696935
+          "exact_null_frac": 0.7866752441696935,
+          "max_bytes": 9,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_id",
@@ -2653,7 +2827,9 @@
             "most_common": []
           },
           "exact_distinct": 0,
-          "exact_null_frac": 1.0
+          "exact_null_frac": 1.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "gender",
@@ -2662,22 +2838,24 @@
           "references": null,
           "stats": {
             "n_distinct": 2,
-            "null_frac": 0.35136667,
+            "null_frac": 0.3477,
             "avg_width": 2,
-            "correlation": -0.36466217,
+            "correlation": -0.37606356,
             "most_common": [
               {
                 "value": "m",
-                "frequency": 0.42173332
+                "frequency": 0.4199
               },
               {
                 "value": "f",
-                "frequency": 0.2269
+                "frequency": 0.2324
               }
             ]
           },
           "exact_distinct": 2,
-          "exact_null_frac": 0.3518560687953495
+          "exact_null_frac": 0.3518560687953495,
+          "max_bytes": 1,
+          "too_long_for_btree": 0
         },
         {
           "name": "name_pcode_cf",
@@ -2685,35 +2863,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 12444,
+            "n_distinct": 12487,
             "null_frac": 0.0,
             "avg_width": 5,
-            "correlation": 0.2620579,
+            "correlation": 0.2557859,
             "most_common": [
               {
-                "value": "A5362",
-                "frequency": 0.0031
+                "value": "M6352",
+                "frequency": 0.0031666667
               },
               {
-                "value": "M6352",
-                "frequency": 0.003
+                "value": "A5362",
+                "frequency": 0.0028
               },
               {
                 "value": "J5252",
-                "frequency": 0.0022
+                "frequency": 0.0026666666
               },
               {
                 "value": "P3625",
-                "frequency": 0.0018666667
+                "frequency": 0.0024666667
               },
               {
                 "value": "G5242",
-                "frequency": 0.0016333334
+                "frequency": 0.0016
               }
             ]
           },
           "exact_distinct": 23603,
-          "exact_null_frac": 1.6796676945984856e-06
+          "exact_null_frac": 1.6796676945984856e-06,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "name_pcode_nf",
@@ -2721,35 +2901,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 10865,
-            "null_frac": 0.0235,
+            "n_distinct": 10862,
+            "null_frac": 0.024466667,
             "avg_width": 5,
-            "correlation": -0.00048450957,
+            "correlation": 0.025422953,
             "most_common": [
               {
                 "value": "C6235",
-                "frequency": 0.0059
+                "frequency": 0.0054
               },
               {
                 "value": "A4253",
-                "frequency": 0.005866667
+                "frequency": 0.0045
               },
               {
                 "value": "A5362",
-                "frequency": 0.0058333334
-              },
-              {
-                "value": "C6231",
-                "frequency": 0.0034333332
+                "frequency": 0.004333333
               },
               {
                 "value": "S3152",
-                "frequency": 0.0034
+                "frequency": 0.0034333332
+              },
+              {
+                "value": "C6231",
+                "frequency": 0.003
               }
             ]
           },
           "exact_distinct": 23261,
-          "exact_null_frac": 0.023947982131215184
+          "exact_null_frac": 0.023947982131215184,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "surname_pcode",
@@ -2757,35 +2939,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 2735,
-            "null_frac": 0.22566667,
+            "n_distinct": 2729,
+            "null_frac": 0.2232,
             "avg_width": 4,
-            "correlation": 0.26605615,
+            "correlation": 0.24916476,
             "most_common": [
               {
                 "value": "R2",
-                "frequency": 0.0069
-              },
-              {
-                "value": "B62",
-                "frequency": 0.0058
-              },
-              {
-                "value": "M2",
-                "frequency": 0.005433333
+                "frequency": 0.0077
               },
               {
                 "value": "L",
-                "frequency": 0.0052333334
+                "frequency": 0.005633333
+              },
+              {
+                "value": "M2",
+                "frequency": 0.0054666665
+              },
+              {
+                "value": "J52",
+                "frequency": 0.005433333
               },
               {
                 "value": "B65",
-                "frequency": 0.0049666665
+                "frequency": 0.0053333333
               }
             ]
           },
           "exact_distinct": 4671,
-          "exact_null_frac": 0.22457397028571868
+          "exact_null_frac": 0.22457397028571868,
+          "max_bytes": 4,
+          "too_long_for_btree": 0
         },
         {
           "name": "md5sum",
@@ -2793,14 +2977,16 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 4168552,
+            "n_distinct": 4167508,
             "null_frac": 0.0,
             "avg_width": 33,
-            "correlation": 0.0029820914,
+            "correlation": -6.8546244e-05,
             "most_common": []
           },
           "exact_distinct": 4167491,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 32,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -2815,7 +3001,7 @@
     },
     {
       "name": "person_info",
-      "rows": 2964514,
+      "rows": 2969153,
       "data_bytes": 418447360,
       "total_bytes": 577216512,
       "columns": [
@@ -2825,14 +3011,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 2964514,
+            "n_distinct": 2969153,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.99999905,
+            "correlation": 0.9999992,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "person_id",
@@ -2840,35 +3028,37 @@
           "not_null": true,
           "references": "name.id",
           "stats": {
-            "n_distinct": 116193,
+            "n_distinct": 121046,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.40160868,
+            "correlation": 0.40047032,
             "most_common": [
               {
+                "value": "2402065",
+                "frequency": 0.00073333335
+              },
+              {
                 "value": "2097824",
+                "frequency": 0.00056666665
+              },
+              {
+                "value": "2530388",
                 "frequency": 0.00053333334
               },
               {
-                "value": "1918337",
-                "frequency": 0.00043333333
-              },
-              {
-                "value": "1232207",
-                "frequency": 0.0004
-              },
-              {
-                "value": "2267858",
+                "value": "2591169",
                 "frequency": 0.00036666667
               },
               {
-                "value": "2402065",
+                "value": "180632",
                 "frequency": 0.00033333333
               }
             ]
           },
           "exact_distinct": 550721,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "info_type_id",
@@ -2879,32 +3069,34 @@
             "n_distinct": 22,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.109255254,
+            "correlation": 0.10468525,
             "most_common": [
               {
                 "value": "17",
-                "frequency": 0.20666666
+                "frequency": 0.21146667
               },
               {
                 "value": "25",
-                "frequency": 0.14593333
+                "frequency": 0.13913333
               },
               {
                 "value": "21",
-                "frequency": 0.11846667
+                "frequency": 0.11896667
               },
               {
                 "value": "20",
-                "frequency": 0.11003333
+                "frequency": 0.1133
               },
               {
-                "value": "22",
-                "frequency": 0.048366666
+                "value": "26",
+                "frequency": 0.047
               }
             ]
           },
           "exact_distinct": 22,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "info",
@@ -2912,35 +3104,37 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 150765,
+            "n_distinct": 151397,
             "null_frac": 0.0,
-            "avg_width": 95,
-            "correlation": 0.03773553,
+            "avg_width": 96,
+            "correlation": 0.028811881,
             "most_common": [
               {
                 "value": "Los Angeles, California, USA",
-                "frequency": 0.0052
+                "frequency": 0.0044333334
               },
               {
                 "value": "New York City, New York, USA",
-                "frequency": 0.0036333334
-              },
-              {
-                "value": "5' 11\"",
-                "frequency": 0.0032
-              },
-              {
-                "value": "5' 9\"",
-                "frequency": 0.0028
+                "frequency": 0.004033333
               },
               {
                 "value": "6'",
-                "frequency": 0.0027333333
+                "frequency": 0.0030666667
+              },
+              {
+                "value": "5' 11\"",
+                "frequency": 0.0028666668
+              },
+              {
+                "value": "5' 10\"",
+                "frequency": 0.0026
               }
             ]
           },
           "exact_distinct": 1925067,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 55657,
+          "too_long_for_btree": 3812
         },
         {
           "name": "note",
@@ -2948,35 +3142,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 2593,
+            "n_distinct": 2226,
             "null_frac": 0.9719667,
-            "avg_width": 15,
-            "correlation": -0.0005166987,
+            "avg_width": 16,
+            "correlation": 0.02013053,
             "most_common": [
               {
                 "value": "Anonymous",
-                "frequency": 0.0031666667
+                "frequency": 0.0031
               },
               {
                 "value": "anonymous",
-                "frequency": 0.00063333334
+                "frequency": 0.00076666666
               },
               {
                 "value": "woodyanders",
-                "frequency": 0.00056666665
+                "frequency": 0.00066666666
               },
               {
                 "value": "Gary Brumburgh / gr-home@pacbell.net",
-                "frequency": 0.00053333334
+                "frequency": 0.00046666668
               },
               {
-                "value": "Hup234!",
-                "frequency": 0.00026666667
+                "value": "frankfob2@yahoo.com",
+                "frequency": 0.00043333333
               }
             ]
           },
           "exact_distinct": 49991,
-          "exact_null_frac": 0.9715949581329058
+          "exact_null_frac": 0.9715949581329058,
+          "max_bytes": 430,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -3020,7 +3216,9 @@
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "role",
@@ -3035,7 +3233,9 @@
             "most_common": []
           },
           "exact_distinct": 12,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 19,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [
@@ -3063,7 +3263,7 @@
     },
     {
       "name": "title",
-      "rows": 2535509,
+      "rows": 2528386,
       "data_bytes": 294977536,
       "total_bytes": 386392064,
       "columns": [
@@ -3073,14 +3273,16 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 2535509,
+            "n_distinct": 2528386,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": 0.99797,
+            "correlation": 0.9980452,
             "most_common": []
           },
           "exact_distinct": null,
-          "exact_null_frac": null
+          "exact_null_frac": null,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "title",
@@ -3088,35 +3290,37 @@
           "not_null": true,
           "references": null,
           "stats": {
-            "n_distinct": 140987,
+            "n_distinct": 146343,
             "null_frac": 0.0,
             "avg_width": 17,
-            "correlation": 0.41289118,
+            "correlation": 0.40059903,
             "most_common": [
               {
                 "value": "(#1.1)",
-                "frequency": 0.0048
-              },
-              {
-                "value": "(#1.2)",
-                "frequency": 0.0041333335
-              },
-              {
-                "value": "(#1.3)",
-                "frequency": 0.004
+                "frequency": 0.004466667
               },
               {
                 "value": "(#1.4)",
                 "frequency": 0.0039666668
               },
               {
-                "value": "(#1.5)",
-                "frequency": 0.0033
+                "value": "(#1.2)",
+                "frequency": 0.0039
+              },
+              {
+                "value": "(#1.6)",
+                "frequency": 0.0035333333
+              },
+              {
+                "value": "(#1.3)",
+                "frequency": 0.0032333334
               }
             ]
           },
           "exact_distinct": 1483632,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 334,
+          "too_long_for_btree": 0
         },
         {
           "name": "imdb_index",
@@ -3124,27 +3328,29 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 8,
-            "null_frac": 0.99036664,
+            "n_distinct": 7,
+            "null_frac": 0.99083334,
             "avg_width": 2,
-            "correlation": 0.3244551,
+            "correlation": 0.38335016,
             "most_common": [
               {
-                "value": "II",
-                "frequency": 0.004466667
+                "value": "I",
+                "frequency": 0.0042666667
               },
               {
-                "value": "I",
-                "frequency": 0.0038333333
+                "value": "II",
+                "frequency": 0.0034666667
               },
               {
                 "value": "III",
-                "frequency": 0.0007
+                "frequency": 0.0010333334
               }
             ]
           },
           "exact_distinct": 24,
-          "exact_null_frac": 0.9896096684269979
+          "exact_null_frac": 0.9896096684269979,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "kind_id",
@@ -3155,32 +3361,34 @@
             "n_distinct": 6,
             "null_frac": 0.0,
             "avg_width": 4,
-            "correlation": -0.40062997,
+            "correlation": -0.39092267,
             "most_common": [
               {
                 "value": "7",
-                "frequency": 0.6078333
+                "frequency": 0.61073333
               },
               {
                 "value": "1",
-                "frequency": 0.26596665
+                "frequency": 0.25713333
               },
               {
                 "value": "4",
-                "frequency": 0.046466667
+                "frequency": 0.0474
               },
               {
                 "value": "3",
-                "frequency": 0.03926667
+                "frequency": 0.041133333
               },
               {
                 "value": "2",
-                "frequency": 0.03596667
+                "frequency": 0.037566666
               }
             ]
           },
           "exact_distinct": 6,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "production_year",
@@ -3188,35 +3396,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 121,
-            "null_frac": 0.0298,
+            "n_distinct": 123,
+            "null_frac": 0.027666667,
             "avg_width": 4,
-            "correlation": -0.15412621,
+            "correlation": -0.15617825,
             "most_common": [
               {
-                "value": "2011",
-                "frequency": 0.066133335
+                "value": "2012",
+                "frequency": 0.0651
               },
               {
-                "value": "2012",
-                "frequency": 0.0627
+                "value": "2011",
+                "frequency": 0.062333334
               },
               {
                 "value": "2010",
-                "frequency": 0.056466665
+                "frequency": 0.0554
               },
               {
                 "value": "2009",
-                "frequency": 0.050833333
+                "frequency": 0.049766667
               },
               {
-                "value": "2008",
-                "frequency": 0.048666667
+                "value": "2007",
+                "frequency": 0.0479
               }
             ]
           },
           "exact_distinct": 132,
-          "exact_null_frac": 0.028514676986068133
+          "exact_null_frac": 0.028514676986068133,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "imdb_id",
@@ -3231,7 +3441,9 @@
             "most_common": []
           },
           "exact_distinct": 0,
-          "exact_null_frac": 1.0
+          "exact_null_frac": 1.0,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "phonetic_code",
@@ -3239,35 +3451,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 11833,
-            "null_frac": 0.2829,
+            "n_distinct": 11549,
+            "null_frac": 0.28213334,
             "avg_width": 5,
-            "correlation": 0.22437443,
+            "correlation": 0.21189253,
             "most_common": [
               {
+                "value": "A1416",
+                "frequency": 0.0015333333
+              },
+              {
+                "value": "S3652",
+                "frequency": 0.0014
+              },
+              {
                 "value": "A5625",
-                "frequency": 0.0015666666
+                "frequency": 0.0012333334
               },
               {
                 "value": "P43",
-                "frequency": 0.0013
+                "frequency": 0.0012
               },
               {
-                "value": "A1416",
-                "frequency": 0.0012666667
-              },
-              {
-                "value": "S2632",
-                "frequency": 0.0010666667
-              },
-              {
-                "value": "M2521",
-                "frequency": 0.0010333334
+                "value": "M2362",
+                "frequency": 0.0011333333
               }
             ]
           },
           "exact_distinct": 23259,
-          "exact_null_frac": 0.2841021994120979
+          "exact_null_frac": 0.2841021994120979,
+          "max_bytes": 5,
+          "too_long_for_btree": 0
         },
         {
           "name": "episode_of_id",
@@ -3275,35 +3489,37 @@
           "not_null": false,
           "references": "title.id",
           "stats": {
-            "n_distinct": 14525,
-            "null_frac": 0.39216667,
+            "n_distinct": 14628,
+            "null_frac": 0.38926667,
             "avg_width": 4,
-            "correlation": 0.99465436,
+            "correlation": 0.99298364,
             "most_common": [
               {
                 "value": "269496",
-                "frequency": 0.0033
-              },
-              {
-                "value": "1381096",
-                "frequency": 0.0029666666
+                "frequency": 0.0029
               },
               {
                 "value": "920989",
-                "frequency": 0.0025
+                "frequency": 0.0026666666
               },
               {
-                "value": "279634",
-                "frequency": 0.0023333333
+                "value": "1381096",
+                "frequency": 0.0026
               },
               {
-                "value": "670713",
-                "frequency": 0.0023
+                "value": "1289444",
+                "frequency": 0.0022333334
+              },
+              {
+                "value": "1222059",
+                "frequency": 0.0020666667
               }
             ]
           },
           "exact_distinct": 51481,
-          "exact_null_frac": 0.3896069788855173
+          "exact_null_frac": 0.3896069788855173,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "season_nr",
@@ -3312,34 +3528,36 @@
           "references": null,
           "stats": {
             "n_distinct": 61,
-            "null_frac": 0.5628,
+            "null_frac": 0.5594,
             "avg_width": 4,
-            "correlation": 0.34027347,
+            "correlation": 0.35420775,
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.23346667
+                "frequency": 0.23753333
               },
               {
                 "value": "2",
-                "frequency": 0.06273333
+                "frequency": 0.0618
               },
               {
                 "value": "3",
-                "frequency": 0.0364
+                "frequency": 0.0356
               },
               {
                 "value": "4",
-                "frequency": 0.023666667
+                "frequency": 0.024033334
               },
               {
                 "value": "5",
-                "frequency": 0.0157
+                "frequency": 0.015866667
               }
             ]
           },
           "exact_distinct": 96,
-          "exact_null_frac": 0.5634229478007461
+          "exact_null_frac": 0.5634229478007461,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "episode_nr",
@@ -3347,35 +3565,37 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 1221,
-            "null_frac": 0.56333333,
+            "n_distinct": 1205,
+            "null_frac": 0.55983335,
             "avg_width": 4,
-            "correlation": 0.02244232,
+            "correlation": 0.04576693,
             "most_common": [
               {
                 "value": "1",
-                "frequency": 0.0282
-              },
-              {
-                "value": "3",
-                "frequency": 0.025233334
+                "frequency": 0.028566666
               },
               {
                 "value": "2",
-                "frequency": 0.024766667
+                "frequency": 0.025033332
               },
               {
                 "value": "4",
-                "frequency": 0.023066666
+                "frequency": 0.024966666
+              },
+              {
+                "value": "3",
+                "frequency": 0.023833333
               },
               {
                 "value": "6",
-                "frequency": 0.021566667
+                "frequency": 0.0215
               }
             ]
           },
           "exact_distinct": 14906,
-          "exact_null_frac": 0.5639723262002474
+          "exact_null_frac": 0.5639723262002474,
+          "max_bytes": null,
+          "too_long_for_btree": null
         },
         {
           "name": "series_years",
@@ -3384,34 +3604,36 @@
           "references": null,
           "stats": {
             "n_distinct": 244,
-            "null_frac": 0.9640667,
+            "null_frac": 0.96236664,
             "avg_width": 9,
-            "correlation": 0.056640234,
+            "correlation": 6.081434e-05,
             "most_common": [
               {
+                "value": "2012-????",
+                "frequency": 0.0022333334
+              },
+              {
                 "value": "2006-????",
-                "frequency": 0.0019
+                "frequency": 0.0016666667
+              },
+              {
+                "value": "2007-????",
+                "frequency": 0.0016666667
               },
               {
                 "value": "2011-????",
-                "frequency": 0.0017333333
-              },
-              {
-                "value": "2012-????",
-                "frequency": 0.0017
-              },
-              {
-                "value": "2005-????",
-                "frequency": 0.0016333334
+                "frequency": 0.0015666666
               },
               {
                 "value": "2009-????",
-                "frequency": 0.0015666666
+                "frequency": 0.0014666667
               }
             ]
           },
           "exact_distinct": 1407,
-          "exact_null_frac": 0.9640570467568876
+          "exact_null_frac": 0.9640570467568876,
+          "max_bytes": 9,
+          "too_long_for_btree": 0
         },
         {
           "name": "md5sum",
@@ -3419,14 +3641,16 @@
           "not_null": false,
           "references": null,
           "stats": {
-            "n_distinct": 2535509,
+            "n_distinct": 2528386,
             "null_frac": 0.0,
             "avg_width": 33,
-            "correlation": -0.005501192,
+            "correlation": 0.0024669955,
             "most_common": []
           },
           "exact_distinct": 2528312,
-          "exact_null_frac": 0.0
+          "exact_null_frac": 0.0,
+          "max_bytes": 32,
+          "too_long_for_btree": 0
         }
       ],
       "indexes": [

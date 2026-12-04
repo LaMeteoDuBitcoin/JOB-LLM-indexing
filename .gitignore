@@ -6,3 +6,10 @@ data/imdb.tgz
 .mypy_cache/
 .ruff_cache/
 __pycache__/
+# Generated per run (LLM answers, index configurations, benchmark results): keep only the folders.
+/configs/**/*
+!/configs/**/
+!/configs/**/.gitkeep
+/output/**/*
+!/output/**/
+!/output/**/.gitkeep

@@ -3,7 +3,10 @@
 The script only reads catalog views (pg_class, pg_attribute, pg_stats, pg_index) and writes:
 
 - ``context/schema_stats.json``: the complete structured export, reused by later scripts;
-- ``context/schema_stats.md``: a compact text version meant to be pasted into an LLM prompt.
+- ``context/schema_stats.md``: a compact text version meant to be pasted into an LLM prompt, with
+  exact statistics next to the pg_stats planner estimates;
+- ``context/schema_stats_pgstats.md``: the same text with the pg_stats estimates only, to measure
+  how much the exact statistics help the LLM.
 
 Connection settings come from the standard ``PG*`` environment variables and default to the
 local Docker Compose database described in the README.
@@ -13,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from dataclasses import asdict, dataclass, field
@@ -22,6 +24,8 @@ from pathlib import Path
 import psycopg
 from psycopg import sql
 from psycopg.rows import TupleRow
+
+from db import CONTEXT_DIR, connect
 
 # The JOB schema declares no foreign keys. These join targets come from the IMDb/JOB schema and
 # from the join predicates used by the benchmark queries. Columns absent from this mapping (for
@@ -49,6 +53,8 @@ MCV_MIN_FREQUENCY = 0.01
 # Small dimension tables (info_type, kind_type, ...) are exported with their full content: the
 # benchmark queries filter on their labels (e.g. it.info = 'top 250 rank'), not on ids.
 LOOKUP_MAX_ROWS = 200
+# Largest B-tree index entry on 8 kB pages: CREATE INDEX fails if one stored value exceeds it.
+BTREE_MAX_ENTRY_BYTES = 2704
 
 TABLES_SQL = """
 SELECT c.relname, c.reltuples::bigint, pg_relation_size(c.oid), pg_total_relation_size(c.oid)
@@ -113,6 +119,10 @@ class Column:
     exact_distinct: int | None = None
     """COUNT(DISTINCT col) over the whole table."""
     exact_null_frac: float | None = None
+    max_bytes: int | None = None
+    """Longest value in bytes (text columns only)."""
+    too_long_for_btree: int | None = None
+    """Number of values whose stored size exceeds BTREE_MAX_ENTRY_BYTES (text columns only)."""
 
 
 @dataclass
@@ -133,18 +143,6 @@ class Table:
     indexes: list[Index] = field(default_factory=list)
     lookup_values: dict[int, str] | None = None
     """Full content (id -> label) of small dimension tables."""
-
-
-def connect() -> psycopg.Connection[TupleRow]:
-    conn = psycopg.connect(
-        host=os.environ.get("PGHOST", "localhost"),
-        port=int(os.environ.get("PGPORT", "5432")),
-        user=os.environ.get("PGUSER", "job"),
-        password=os.environ.get("PGPASSWORD", "job"),
-        dbname=os.environ.get("PGDATABASE", "imdbload"),
-    )
-    conn.read_only = True
-    return conn
 
 
 def fetch_tables(conn: psycopg.Connection[TupleRow]) -> dict[str, Table]:
@@ -248,6 +246,43 @@ def fetch_exact_stats(conn: psycopg.Connection[TupleRow], tables: dict[str, Tabl
             print(f"  exact stats {table.name}: {elapsed:.1f}s", file=sys.stderr)
 
 
+def is_text(column: Column) -> bool:
+    return column.data_type == "text" or column.data_type.startswith("character")
+
+
+def fetch_value_lengths(conn: psycopg.Connection[TupleRow], tables: dict[str, Table]) -> None:
+    """Measure the longest value of each text column and count the values too long for a B-tree.
+
+    This is a hard constraint, not a statistic: it is given to every LLM, whatever the statistics
+    variant, so that no model is penalized for ignoring a limit it could not see.
+    """
+    with conn.cursor() as cur:
+        for table in sorted(tables.values(), key=lambda t: t.rows):
+            columns = [c for c in table.columns if is_text(c)]
+            if not columns:
+                continue
+            aggregates: list[sql.Composable] = []
+            for c in columns:
+                ident = sql.Identifier(c.name)
+                aggregates += [
+                    sql.SQL("max(octet_length({}))").format(ident),
+                    sql.SQL("count(*) FILTER (WHERE pg_column_size({}) > {})").format(
+                        ident, sql.Literal(BTREE_MAX_ENTRY_BYTES)
+                    ),
+                ]
+            query = sql.SQL("SELECT {} FROM {}").format(
+                sql.SQL(", ").join(aggregates), sql.Identifier(table.name)
+            )
+            start = time.monotonic()
+            row = cur.execute(query).fetchone()
+            assert row is not None
+            for i, c in enumerate(columns):
+                c.max_bytes = None if row[2 * i] is None else int(row[2 * i])
+                c.too_long_for_btree = int(row[2 * i + 1])
+            elapsed = time.monotonic() - start
+            print(f"  value lengths {table.name}: {elapsed:.1f}s", file=sys.stderr)
+
+
 def human_count(n: float) -> str:
     for threshold, suffix in ((1e9, "G"), (1e6, "M"), (1e3, "k")):
         if n >= threshold:
@@ -278,7 +313,9 @@ def label_suffix(value: str, labels: dict[int, str]) -> str:
     return ""
 
 
-def format_column(column: Column, table_rows: int, labels: dict[str, dict[int, str]]) -> str:
+def format_column(
+    column: Column, table_rows: int, labels: dict[str, dict[int, str]], exact: bool
+) -> str:
     parts = [f"  - {column.name} {column.data_type}"]
     if column.not_null:
         parts.append("NOT NULL")
@@ -286,16 +323,24 @@ def format_column(column: Column, table_rows: int, labels: dict[str, dict[int, s
         parts.append("PRIMARY KEY")
     if column.references:
         parts.append(f"-> {column.references}")
+    if column.max_bytes is not None:
+        parts.append(f"| max {human_bytes(column.max_bytes)}")
+    if column.too_long_for_btree:
+        parts.append(
+            f"| NOT INDEXABLE: {column.too_long_for_btree} values exceed the B-tree entry limit"
+        )
     stats = column.stats
     if stats is not None and column.name != "id":
-        if column.exact_distinct is not None:
+        if exact and column.exact_distinct is not None:
             details = [
                 f"distinct={human_count(column.exact_distinct)}"
                 f" (pg_stats est. {human_count(stats.n_distinct)})"
             ]
         else:
             details = [f"distinct≈{human_count(stats.n_distinct)} (pg_stats est.)"]
-        null_frac = stats.null_frac if column.exact_null_frac is None else column.exact_null_frac
+        null_frac = stats.null_frac
+        if exact and column.exact_null_frac is not None:
+            null_frac = column.exact_null_frac
         if null_frac >= 0.005:
             details.append(f"null={null_frac:.0%}")
         if stats.correlation is not None:
@@ -313,7 +358,7 @@ def format_column(column: Column, table_rows: int, labels: dict[str, dict[int, s
     return " ".join(parts)
 
 
-def render_markdown(tables: dict[str, Table]) -> str:
+def render_markdown(tables: dict[str, Table], *, exact: bool) -> str:
     ordered = sorted(tables.values(), key=lambda t: t.rows, reverse=True)
     labels = {t.name: t.lookup_values for t in ordered if t.lookup_values is not None}
     total_rows = sum(t.rows for t in ordered)
@@ -325,11 +370,24 @@ def render_markdown(tables: dict[str, Table]) -> str:
         f"{human_bytes(total_bytes)} of table data. Read-only analytical workload.",
         "Existing indexes: primary keys on every `id` column only (no secondary index).",
         "No foreign key is declared; `-> table.id` marks the column each join key refers to.",
-        "`distinct` is the exact number of distinct values; `pg_stats est.` is the PostgreSQL",
-        "planner estimate from sampling, which the optimizer actually uses and which can be far",
-        "off. `null` is the share of NULLs, `corr` the correlation between column order and",
-        "physical row order (pg_stats), `top` the most common values with their frequency",
-        "(planner statistics). Small dimension tables are listed with their full content.",
+        *(
+            [
+                "`distinct` is the exact number of distinct values; `pg_stats est.` is the",
+                "PostgreSQL planner estimate from sampling, which the optimizer actually uses and",
+                "which can be far off. `null` is the exact share of NULLs.",
+            ]
+            if exact
+            else [
+                "All statistics are PostgreSQL planner estimates from sampling (pg_stats):",
+                "`distinct` is the estimated number of distinct values, `null` the share of NULLs.",
+            ]
+        ),
+        "`corr` is the correlation between column order and physical row order, `top` the most",
+        "common values with their frequency (planner statistics). Small dimension tables are",
+        "listed with their full content.",
+        "`max` is the longest value of a text column. A B-tree index entry cannot exceed",
+        f"{BTREE_MAX_ENTRY_BYTES} bytes: CREATE INDEX fails on a column marked `NOT INDEXABLE`,",
+        "alone or with other columns.",
         "",
     ]
     for table in ordered:
@@ -340,7 +398,7 @@ def render_markdown(tables: dict[str, Table]) -> str:
             content = ", ".join(f"{i}={v!r}" for i, v in table.lookup_values.items())
             lines.append(f"  - id integer NOT NULL PRIMARY KEY, {label}: {content}")
         else:
-            lines.extend(format_column(c, table.rows, labels) for c in table.columns)
+            lines.extend(format_column(c, table.rows, labels, exact) for c in table.columns)
         lines.append("")
     return "\n".join(lines)
 
@@ -350,7 +408,7 @@ def main() -> None:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path(__file__).resolve().parent.parent / "context",
+        default=CONTEXT_DIR,
         help="output directory (default: context/ at the repository root)",
     )
     parser.add_argument(
@@ -365,20 +423,23 @@ def main() -> None:
     with connect() as conn:
         tables = fetch_tables(conn)
         fetch_lookup_values(conn, tables)
+        fetch_value_lengths(conn, tables)
         if not args.no_exact:
             fetch_exact_stats(conn, tables)
 
     json_path = out_dir / "schema_stats.json"
     md_path = out_dir / "schema_stats.md"
+    pgstats_path = out_dir / "schema_stats_pgstats.md"
     payload = {"tables": [asdict(t) for t in tables.values()]}
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
-    markdown = render_markdown(tables)
+    pgstats_path.write_text(render_markdown(tables, exact=False))
+    markdown = render_markdown(tables, exact=not args.no_exact)
     md_path.write_text(markdown)
 
     n_columns = sum(len(t.columns) for t in tables.values())
     n_joins = sum(1 for t in tables.values() for c in t.columns if c.references)
     print(f"{len(tables)} tables, {n_columns} columns, {n_joins} join keys")
-    print(f"wrote {json_path} and {md_path} (~{len(markdown) // 4:,} tokens)")
+    print(f"wrote {json_path}, {md_path} (~{len(markdown) // 4:,} tokens) and {pgstats_path}")
 
 
 if __name__ == "__main__":
