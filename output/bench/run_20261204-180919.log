@@ -1,0 +1,391 @@
+=== fkindexes.sql Fri Dec  4 18:09:19 CET 2026
+dropped 23 secondary indexes
+  [1/23]    0.5s create index company_id_movie_companies on movie_companies(company_id)
+  [2/23]    0.4s create index company_type_id_movie_companies on movie_companies(company_type_id)
+  [3/23]    0.2s create index info_type_id_movie_info_idx on movie_info_idx(info_type_id)
+  [4/23]    2.9s create index info_type_id_movie_info on movie_info(info_type_id)
+  [5/23]    0.7s create index info_type_id_person_info on person_info(info_type_id)
+  [6/23]    0.9s create index keyword_id_movie_keyword on movie_keyword(keyword_id)
+  [7/23]    0.1s create index kind_id_aka_title on aka_title(kind_id)
+  [8/23]    0.5s create index kind_id_title on title(kind_id)
+  [9/23]    0.0s create index linked_movie_id_movie_link on movie_link(linked_movie_id)
+  [10/23]    0.0s create index link_type_id_movie_link on movie_link(link_type_id)
+  [11/23]    0.1s create index movie_id_aka_title on aka_title(movie_id)
+  [12/23]    7.9s create index movie_id_cast_info on cast_info(movie_id)
+  [13/23]    0.1s create index movie_id_complete_cast on complete_cast(movie_id)
+  [14/23]    0.5s create index movie_id_movie_companies on movie_companies(movie_id)
+  [15/23]    0.2s create index movie_id_movie_info_idx on movie_info_idx(movie_id)
+  [16/23]    0.6s create index movie_id_movie_keyword on movie_keyword(movie_id)
+  [17/23]    0.0s create index movie_id_movie_link on movie_link(movie_id)
+  [18/23]    2.3s create index movie_id_movie_info on movie_info(movie_id)
+  [19/23]    0.2s create index person_id_aka_name on aka_name(person_id)
+  [20/23]    6.4s create index person_id_cast_info on cast_info(person_id)
+  [21/23]    0.5s create index person_id_person_info on person_info(person_id)
+  [22/23]    5.9s create index person_role_id_cast_info on cast_info(person_role_id)
+  [23/23]    5.0s create index role_id_cast_info on cast_info(role_id)
+[  1/113] 1a      0.028s
+[  2/113] 1b      0.027s
+[  3/113] 1c      0.028s
+[  4/113] 1d      0.027s
+[  5/113] 2a      0.323s
+[  6/113] 2b      0.310s
+[  7/113] 2c      0.287s
+[  8/113] 2d      0.422s
+[  9/113] 3a      0.129s
+[ 10/113] 3b      0.082s
+[ 11/113] 3c      0.253s
+[ 12/113] 4a      0.074s
+[ 13/113] 4b      0.056s
+[ 14/113] 4c      0.076s
+[ 15/113] 5a      0.069s
+[ 16/113] 5b      0.064s
+[ 17/113] 5c      0.086s
+[ 18/113] 6a      0.008s
+[ 19/113] 6b      0.197s
+[ 20/113] 6c      0.006s
+[ 21/113] 6d      7.947s
+[ 22/113] 6e      0.009s
+[ 23/113] 6f      6.990s
+[ 24/113] 7a      1.175s
+[ 25/113] 7b      0.228s
+[ 26/113] 7c      1.935s
+[ 27/113] 8a      1.158s
+[ 28/113] 8b      0.077s
+[ 29/113] 8c      2.669s
+[ 30/113] 8d      0.914s
+[ 31/113] 9a      0.140s
+[ 32/113] 9b      0.134s
+[ 33/113] 9c      0.259s
+[ 34/113] 9d      3.495s
+[ 35/113] 10a     0.386s
+[ 36/113] 10b     0.131s
+[ 37/113] 10c    10.583s
+[ 38/113] 11a     0.034s
+[ 39/113] 11b     0.016s
+[ 40/113] 11c     0.106s
+[ 41/113] 11d     0.098s
+[ 42/113] 12a     0.411s
+[ 43/113] 12b     0.050s
+[ 44/113] 12c     0.597s
+[ 45/113] 13a     0.732s
+[ 46/113] 13b     0.273s
+[ 47/113] 13c     0.263s
+[ 48/113] 13d     1.029s
+[ 49/113] 14a     0.302s
+[ 50/113] 14b     0.115s
+[ 51/113] 14c     0.653s
+[ 52/113] 15a     0.178s
+[ 53/113] 15b     0.022s
+[ 54/113] 15c     0.319s
+[ 55/113] 15d     0.291s
+[ 56/113] 16a     0.172s
+[ 57/113] 16b    12.153s
+[ 58/113] 16c     1.180s
+[ 59/113] 16d     0.910s
+[ 60/113] 17a     9.363s
+[ 61/113] 17b     8.440s
+[ 62/113] 17c     8.566s
+[ 63/113] 17d     9.914s
+[ 64/113] 17e     9.216s
+[ 65/113] 17f     9.984s
+[ 66/113] 18a     3.217s
+[ 67/113] 18b     0.141s
+[ 68/113] 18c     4.332s
+[ 69/113] 19a     0.144s
+[ 70/113] 19b     0.090s
+[ 71/113] 19c     1.403s
+[ 72/113] 19d     5.133s
+[ 73/113] 20a     3.423s
+[ 74/113] 20b     2.503s
+[ 75/113] 20c     1.380s
+[ 76/113] 21a     0.040s
+[ 77/113] 21b     0.038s
+[ 78/113] 21c     0.041s
+[ 79/113] 22a     0.401s
+[ 80/113] 22b     0.284s
+[ 81/113] 22c     1.277s
+[ 82/113] 22d     0.776s
+[ 83/113] 23a     0.150s
+[ 84/113] 23b     0.040s
+[ 85/113] 23c     0.214s
+[ 86/113] 24a     0.402s
+[ 87/113] 24b     0.055s
+[ 88/113] 25a     2.739s
+[ 89/113] 25b     0.239s
+[ 90/113] 25c    10.646s
+[ 91/113] 26a    13.287s
+[ 92/113] 26b     0.192s
+[ 93/113] 26c    41.895s
+[ 94/113] 27a     0.046s
+[ 95/113] 27b     0.040s
+[ 96/113] 27c     0.052s
+[ 97/113] 28a     0.573s
+[ 98/113] 28b     0.348s
+[ 99/113] 28c     1.233s
+[100/113] 29a     0.065s
+[101/113] 29b     0.063s
+[102/113] 29c     0.106s
+[103/113] 30a     1.891s
+[104/113] 30b     0.255s
+[105/113] 30c     9.198s
+[106/113] 31a     0.932s
+[107/113] 31b     0.342s
+[108/113] 31c     0.848s
+[109/113] 32a     0.007s
+[110/113] 32b     0.090s
+[111/113] 33a     0.056s
+[112/113] 33b     0.057s
+[113/113] 33c     0.093s
+total 226.951s over 113 queries, 0 timeouts (counted as 300s), 0 index statements failed; wrote /Users/quilele/Documents/Work/BigData/JOB-LLM-indexing/output/bench/fkindexes.csv and /Users/quilele/Documents/Work/BigData/JOB-LLM-indexing/output/bench/fkindexes.json
+=== configs/llm/20261204-170829_claude-cli_claude-sonnet-5-5_exact_b20.sql Fri Dec  4 18:25:35 CET 2026
+dropped 23 secondary indexes
+  [1/19]    7.9s CREATE INDEX llm_cast_info_movie_id ON cast_info (movie_id)
+  [2/19]    8.3s CREATE INDEX llm_cast_info_person_id_movie_id ON cast_info (person_id, movie_id)
+  [3/19]   12.8s CREATE INDEX llm_cast_info_note ON cast_info (note)
+  [4/19]    5.9s CREATE INDEX llm_cast_info_person_role_id ON cast_info (person_role_id)
+  [5/19]    1.3s CREATE INDEX llm_movie_keyword_keyword_id_movie_id ON movie_keyword (keyword_id, movie_id)
+  [6/19]    0.6s CREATE INDEX llm_movie_keyword_movie_id ON movie_keyword (movie_id)
+  [7/19]    0.4s CREATE INDEX llm_movie_companies_movie_id ON movie_companies (movie_id)
+  [8/19]    0.4s CREATE INDEX llm_movie_companies_company_id ON movie_companies (company_id)
+  [9/19]    2.9s CREATE INDEX llm_movie_info_movie_id_info_type_id ON movie_info (movie_id, info_type_id)
+  [10/19]    0.2s CREATE INDEX llm_movie_info_idx_movie_id ON movie_info_idx (movie_id)
+  [11/19]    0.4s CREATE INDEX llm_movie_info_idx_info_type_id_movie_id ON movie_info_idx (info_type_id, mov
+  [12/19]    0.0s CREATE INDEX llm_complete_cast_movie_id ON complete_cast (movie_id)
+  [13/19]    0.1s CREATE INDEX llm_aka_title_movie_id ON aka_title (movie_id)
+  [14/19]    0.0s CREATE INDEX llm_movie_link_movie_id ON movie_link (movie_id)
+  [15/19]    0.2s CREATE INDEX llm_aka_name_person_id ON aka_name (person_id)
+  [16/19]    0.5s CREATE INDEX llm_person_info_person_id ON person_info (person_id)
+  [17/19]    0.1s CREATE INDEX llm_company_name_country_code ON company_name (country_code)
+  [18/19]    0.6s CREATE INDEX llm_title_production_year ON title (production_year)
+  [19/19]    0.2s CREATE INDEX llm_keyword_keyword ON keyword (keyword)
+[  1/113] 1a      0.004s
+[  2/113] 1b      0.001s
+[  3/113] 1c      0.003s
+[  4/113] 1d      0.001s
+[  5/113] 2a      0.308s
+[  6/113] 2b      0.276s
+[  7/113] 2c      0.241s
+[  8/113] 2d      0.393s
+[  9/113] 3a      0.107s
+[ 10/113] 3b      0.030s
+[ 11/113] 3c      0.267s
+[ 12/113] 4a      0.038s
+[ 13/113] 4b      0.030s
+[ 14/113] 4c      0.040s
+[ 15/113] 5a      0.069s
+[ 16/113] 5b      0.064s
+[ 17/113] 5c      0.088s
+[ 18/113] 6a      0.003s
+[ 19/113] 6b      0.090s
+[ 20/113] 6c      0.001s
+[ 21/113] 6d      7.139s
+[ 22/113] 6e      0.003s
+[ 23/113] 6f      6.819s
+[ 24/113] 7a      0.855s
+[ 25/113] 7b      0.205s
+[ 26/113] 7c      0.653s
+[ 27/113] 8a      1.204s
+[ 28/113] 8b      0.100s
+[ 29/113] 8c      2.601s
+[ 30/113] 8d      1.585s
+[ 31/113] 9a      0.136s
+[ 32/113] 9b      0.136s
+[ 33/113] 9c      0.267s
+[ 34/113] 9d      1.108s
+[ 35/113] 10a     0.259s
+[ 36/113] 10b     0.126s
+[ 37/113] 10c     9.469s
+[ 38/113] 11a     0.020s
+[ 39/113] 11b     0.008s
+[ 40/113] 11c     0.051s
+[ 41/113] 11d     0.041s
+[ 42/113] 12a     0.139s
+[ 43/113] 12b     0.004s
+[ 44/113] 12c     0.414s
+[ 45/113] 13a     0.636s
+[ 46/113] 13b     0.297s
+[ 47/113] 13c     0.263s
+[ 48/113] 13d     0.753s
+[ 49/113] 14a     0.173s
+[ 50/113] 14b     0.026s
+[ 51/113] 14c     0.462s
+[ 52/113] 15a     0.176s
+[ 53/113] 15b     0.020s
+[ 54/113] 15c     0.308s
+[ 55/113] 15d     0.360s
+[ 56/113] 16a     0.114s
+[ 57/113] 16b    12.008s
+[ 58/113] 16c     0.998s
+[ 59/113] 16d     0.790s
+[ 60/113] 17a     9.233s
+[ 61/113] 17b     8.846s
+[ 62/113] 17c     8.244s
+[ 63/113] 17d     8.805s
+[ 64/113] 17e     9.889s
+[ 65/113] 17f    10.437s
+[ 66/113] 18a    12.563s
+[ 67/113] 18b     0.143s
+[ 68/113] 18c     4.958s
+[ 69/113] 19a     0.146s
+[ 70/113] 19b     0.110s
+[ 71/113] 19c     5.088s
+[ 72/113] 19d     2.811s
+[ 73/113] 20a     2.810s
+[ 74/113] 20b     2.095s
+[ 75/113] 20c     1.003s
+[ 76/113] 21a     0.020s
+[ 77/113] 21b     0.019s
+[ 78/113] 21c     0.020s
+[ 79/113] 22a     0.264s
+[ 80/113] 22b     0.142s
+[ 81/113] 22c     1.082s
+[ 82/113] 22d     0.645s
+[ 83/113] 23a     0.147s
+[ 84/113] 23b     0.028s
+[ 85/113] 23c     0.219s
+[ 86/113] 24a     0.326s
+[ 87/113] 24b     0.069s
+[ 88/113] 25a     2.062s
+[ 89/113] 25b     0.125s
+[ 90/113] 25c     9.992s
+[ 91/113] 26a     0.409s
+[ 92/113] 26b     0.064s
+[ 93/113] 26c     1.208s
+[ 94/113] 27a     0.055s
+[ 95/113] 27b     0.052s
+[ 96/113] 27c     0.196s
+[ 97/113] 28a     0.508s
+[ 98/113] 28b     0.221s
+[ 99/113] 28c     0.461s
+[100/113] 29a     0.103s
+[101/113] 29b     0.085s
+[102/113] 29c     0.698s
+[103/113] 30a     1.218s
+[104/113] 30b     0.231s
+[105/113] 30c     3.465s
+[106/113] 31a     1.684s
+[107/113] 31b     0.222s
+[108/113] 31c     1.582s
+[109/113] 32a     0.001s
+[110/113] 32b     0.030s
+[111/113] 33a     0.055s
+[112/113] 33b     0.051s
+[113/113] 33c     0.086s
+total 167.805s over 113 queries, 0 timeouts (counted as 300s), 0 index statements failed; wrote /Users/quilele/Documents/Work/BigData/JOB-LLM-indexing/output/bench/20261204-170829_claude-cli_claude-sonnet-5-5_exact_b20.csv and /Users/quilele/Documents/Work/BigData/JOB-LLM-indexing/output/bench/20261204-170829_claude-cli_claude-sonnet-5-5_exact_b20.json
+=== pk Fri Dec  4 18:38:01 CET 2026
+dropped 19 secondary indexes
+[  1/113] 1a      0.143s
+[  2/113] 1b      0.095s
+[  3/113] 1c      0.114s
+[  4/113] 1d      0.095s
+[  5/113] 2a      0.233s
+[  6/113] 2b      0.209s
+[  7/113] 2c      0.207s
+[  8/113] 2d      0.264s
+[  9/113] 3a      0.868s
+[ 10/113] 3b      0.439s
+[ 11/113] 3c      0.671s
+[ 12/113] 4a      0.164s
+[ 13/113] 4b      0.118s
+[ 14/113] 4c      0.166s
+[ 15/113] 5a      0.092s
+[ 16/113] 5b      0.088s
+[ 17/113] 5c      0.631s
+[ 18/113] 6a      0.764s
+[ 19/113] 6b      0.800s
+[ 20/113] 6c      0.726s
+[ 21/113] 6d      1.574s
+[ 22/113] 6e      0.741s
+[ 23/113] 6f      1.671s
+[ 24/113] 7a      5.587s
+[ 25/113] 7b      1.231s
+[ 26/113] 7c      2.468s
+[ 27/113] 8a      0.768s
+[ 28/113] 8b      0.707s
+[ 29/113] 8c      2.195s
+[ 30/113] 8d      1.410s
+[ 31/113] 9a      1.329s
+[ 32/113] 9b      0.765s
+[ 33/113] 9c      1.551s
+[ 34/113] 9d      1.567s
+[ 35/113] 10a     0.832s
+[ 36/113] 10b     0.884s
+[ 37/113] 10c     1.226s
+[ 38/113] 11a     2.185s
+[ 39/113] 11b     2.391s
+[ 40/113] 11c     4.473s
+[ 41/113] 11d     0.150s
+[ 42/113] 12a     0.594s
+[ 43/113] 12b     0.382s
+[ 44/113] 12c     0.835s
+[ 45/113] 13a     2.286s
+[ 46/113] 13b     1.107s
+[ 47/113] 13c     1.079s
+[ 48/113] 13d     2.174s
+[ 49/113] 14a     1.004s
+[ 50/113] 14b     0.848s
+[ 51/113] 14c     1.140s
+[ 52/113] 15a     0.455s
+[ 53/113] 15b     0.435s
+[ 54/113] 15c     0.498s
+[ 55/113] 15d     0.606s
+[ 56/113] 16a     1.610s
+[ 57/113] 16b     3.777s
+[ 58/113] 16c     1.900s
+[ 59/113] 16d     1.933s
+[ 60/113] 17a     2.334s
+[ 61/113] 17b     2.340s
+[ 62/113] 17c     1.759s
+[ 63/113] 17d     1.756s
+[ 64/113] 17e     2.317s
+[ 65/113] 17f     2.169s
+[ 66/113] 18a     1.202s
+[ 67/113] 18b     1.246s
+[ 68/113] 18c     1.618s
+[ 69/113] 19a     1.379s
+[ 70/113] 19b     1.170s
+[ 71/113] 19c     1.460s
+[ 72/113] 19d     3.429s
+[ 73/113] 20a     2.098s
+[ 74/113] 20b     1.461s
+[ 75/113] 20c     1.363s
+[ 76/113] 21a     2.324s
+[ 77/113] 21b     0.892s
+[ 78/113] 21c     0.753s
+[ 79/113] 22a     1.122s
+[ 80/113] 22b     1.006s
+[ 81/113] 22c     1.930s
+[ 82/113] 22d     1.480s
+[ 83/113] 23a     0.473s
+[ 84/113] 23b     0.455s
+[ 85/113] 23c     0.488s
+[ 86/113] 24a     2.012s
+[ 87/113] 24b     1.455s
+[ 88/113] 25a     1.485s
+[ 89/113] 25b     1.312s
+[ 90/113] 25c     2.531s
+[ 91/113] 26a     5.679s
+[ 92/113] 26b     1.434s
+[ 93/113] 26c    14.361s
+[ 94/113] 27a     4.073s
+[ 95/113] 27b     2.313s
+[ 96/113] 27c   118.103s
+[ 97/113] 28a   281.405s
+[ 98/113] 28b     0.830s
+[ 99/113] 28c     1.023s
+[100/113] 29a    timeout
+[101/113] 29b    25.309s
+[102/113] 29c    26.907s
+[103/113] 30a    29.699s
+[104/113] 30b     1.842s
+[105/113] 30c     1.951s
+[106/113] 31a     1.662s
+[107/113] 31b     1.486s
+[108/113] 31c     1.911s
+[109/113] 32a     0.101s
+[110/113] 32b     0.109s
+[111/113] 33a     0.242s
+[112/113] 33b     0.296s
+[113/113] 33c     0.245s
+total 935.053s over 113 queries, 1 timeouts (counted as 300s), 0 index statements failed; wrote /Users/quilele/Documents/Work/BigData/JOB-LLM-indexing/output/bench/pk.csv and /Users/quilele/Documents/Work/BigData/JOB-LLM-indexing/output/bench/pk.json
+=== done Fri Dec  4 19:25:57 CET 2026

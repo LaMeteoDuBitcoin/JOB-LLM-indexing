@@ -1,0 +1,276 @@
+{
+  "label": "fkindexes",
+  "config": "fkindexes.sql",
+  "started_at": "2026-12-04T17:09:19.671131+00:00",
+  "runs": 3,
+  "timeout_seconds": 300,
+  "index_build_seconds": 36.1,
+  "failed_statements": [],
+  "secondary_indexes": [
+    {
+      "name": "person_id_aka_name",
+      "table": "aka_name",
+      "definition": "CREATE INDEX person_id_aka_name ON public.aka_name USING btree (person_id)",
+      "bytes": 17293312
+    },
+    {
+      "name": "kind_id_aka_title",
+      "table": "aka_title",
+      "definition": "CREATE INDEX kind_id_aka_title ON public.aka_title USING btree (kind_id)",
+      "bytes": 2531328
+    },
+    {
+      "name": "movie_id_aka_title",
+      "table": "aka_title",
+      "definition": "CREATE INDEX movie_id_aka_title ON public.aka_title USING btree (movie_id)",
+      "bytes": 6553600
+    },
+    {
+      "name": "movie_id_cast_info",
+      "table": "cast_info",
+      "definition": "CREATE INDEX movie_id_cast_info ON public.cast_info USING btree (movie_id)",
+      "bytes": 299573248
+    },
+    {
+      "name": "person_id_cast_info",
+      "table": "cast_info",
+      "definition": "CREATE INDEX person_id_cast_info ON public.cast_info USING btree (person_id)",
+      "bytes": 327639040
+    },
+    {
+      "name": "person_role_id_cast_info",
+      "table": "cast_info",
+      "definition": "CREATE INDEX person_role_id_cast_info ON public.cast_info USING btree (person_role_id)",
+      "bytes": 306667520
+    },
+    {
+      "name": "role_id_cast_info",
+      "table": "cast_info",
+      "definition": "CREATE INDEX role_id_cast_info ON public.cast_info USING btree (role_id)",
+      "bytes": 251191296
+    },
+    {
+      "name": "movie_id_complete_cast",
+      "table": "complete_cast",
+      "definition": "CREATE INDEX movie_id_complete_cast ON public.complete_cast USING btree (movie_id)",
+      "bytes": 2875392
+    },
+    {
+      "name": "company_id_movie_companies",
+      "table": "movie_companies",
+      "definition": "CREATE INDEX company_id_movie_companies ON public.movie_companies USING btree (company_id)",
+      "bytes": 22831104
+    },
+    {
+      "name": "company_type_id_movie_companies",
+      "table": "movie_companies",
+      "definition": "CREATE INDEX company_type_id_movie_companies ON public.movie_companies USING btree (company_type_id)",
+      "bytes": 18104320
+    },
+    {
+      "name": "movie_id_movie_companies",
+      "table": "movie_companies",
+      "definition": "CREATE INDEX movie_id_movie_companies ON public.movie_companies USING btree (movie_id)",
+      "bytes": 42106880
+    },
+    {
+      "name": "info_type_id_movie_info",
+      "table": "movie_info",
+      "definition": "CREATE INDEX info_type_id_movie_info ON public.movie_info USING btree (info_type_id)",
+      "bytes": 102858752
+    },
+    {
+      "name": "movie_id_movie_info",
+      "table": "movie_info",
+      "definition": "CREATE INDEX movie_id_movie_info ON public.movie_info USING btree (movie_id)",
+      "bytes": 152887296
+    },
+    {
+      "name": "info_type_id_movie_info_idx",
+      "table": "movie_info_idx",
+      "definition": "CREATE INDEX info_type_id_movie_info_idx ON public.movie_info_idx USING btree (info_type_id)",
+      "bytes": 9584640
+    },
+    {
+      "name": "movie_id_movie_info_idx",
+      "table": "movie_info_idx",
+      "definition": "CREATE INDEX movie_id_movie_info_idx ON public.movie_info_idx USING btree (movie_id)",
+      "bytes": 22667264
+    },
+    {
+      "name": "keyword_id_movie_keyword",
+      "table": "movie_keyword",
+      "definition": "CREATE INDEX keyword_id_movie_keyword ON public.movie_keyword USING btree (keyword_id)",
+      "bytes": 34414592
+    },
+    {
+      "name": "movie_id_movie_keyword",
+      "table": "movie_keyword",
+      "definition": "CREATE INDEX movie_id_movie_keyword ON public.movie_keyword USING btree (movie_id)",
+      "bytes": 41426944
+    },
+    {
+      "name": "link_type_id_movie_link",
+      "table": "movie_link",
+      "definition": "CREATE INDEX link_type_id_movie_link ON public.movie_link USING btree (link_type_id)",
+      "bytes": 229376
+    },
+    {
+      "name": "linked_movie_id_movie_link",
+      "table": "movie_link",
+      "definition": "CREATE INDEX linked_movie_id_movie_link ON public.movie_link USING btree (linked_movie_id)",
+      "bytes": 524288
+    },
+    {
+      "name": "movie_id_movie_link",
+      "table": "movie_link",
+      "definition": "CREATE INDEX movie_id_movie_link ON public.movie_link USING btree (movie_id)",
+      "bytes": 352256
+    },
+    {
+      "name": "info_type_id_person_info",
+      "table": "person_info",
+      "definition": "CREATE INDEX info_type_id_person_info ON public.person_info USING btree (info_type_id)",
+      "bytes": 20570112
+    },
+    {
+      "name": "person_id_person_info",
+      "table": "person_info",
+      "definition": "CREATE INDEX person_id_person_info ON public.person_info USING btree (person_id)",
+      "bytes": 33095680
+    },
+    {
+      "name": "kind_id_title",
+      "table": "title",
+      "definition": "CREATE INDEX kind_id_title ON public.title USING btree (kind_id)",
+      "bytes": 17547264
+    }
+  ],
+  "secondary_index_bytes": 1733525504,
+  "settings": {
+    "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+    "shared_buffers": "128MB",
+    "work_mem": "4MB",
+    "effective_cache_size": "4GB",
+    "random_page_cost": "4",
+    "max_parallel_workers_per_gather": "2",
+    "jit": "on"
+  },
+  "total_seconds": 226.951,
+  "timeouts": [],
+  "median_seconds": {
+    "1a": 0.028,
+    "1b": 0.0267,
+    "1c": 0.0279,
+    "1d": 0.0269,
+    "2a": 0.3226,
+    "2b": 0.3102,
+    "2c": 0.2873,
+    "2d": 0.4224,
+    "3a": 0.1292,
+    "3b": 0.0824,
+    "3c": 0.2533,
+    "4a": 0.0741,
+    "4b": 0.0563,
+    "4c": 0.0761,
+    "5a": 0.0688,
+    "5b": 0.0641,
+    "5c": 0.086,
+    "6a": 0.0082,
+    "6b": 0.1966,
+    "6c": 0.0058,
+    "6d": 7.947,
+    "6e": 0.0089,
+    "6f": 6.9903,
+    "7a": 1.175,
+    "7b": 0.2277,
+    "7c": 1.9346,
+    "8a": 1.1583,
+    "8b": 0.077,
+    "8c": 2.6694,
+    "8d": 0.9139,
+    "9a": 0.1402,
+    "9b": 0.1339,
+    "9c": 0.2588,
+    "9d": 3.4946,
+    "10a": 0.3864,
+    "10b": 0.1312,
+    "10c": 10.5827,
+    "11a": 0.0342,
+    "11b": 0.0162,
+    "11c": 0.1056,
+    "11d": 0.0982,
+    "12a": 0.4111,
+    "12b": 0.0497,
+    "12c": 0.5973,
+    "13a": 0.7316,
+    "13b": 0.2735,
+    "13c": 0.2634,
+    "13d": 1.0295,
+    "14a": 0.3019,
+    "14b": 0.1147,
+    "14c": 0.6532,
+    "15a": 0.1785,
+    "15b": 0.0225,
+    "15c": 0.3189,
+    "15d": 0.2912,
+    "16a": 0.1716,
+    "16b": 12.1535,
+    "16c": 1.1798,
+    "16d": 0.9103,
+    "17a": 9.363,
+    "17b": 8.4395,
+    "17c": 8.5658,
+    "17d": 9.9139,
+    "17e": 9.2157,
+    "17f": 9.9842,
+    "18a": 3.2167,
+    "18b": 0.1411,
+    "18c": 4.3321,
+    "19a": 0.1444,
+    "19b": 0.0897,
+    "19c": 1.4034,
+    "19d": 5.1329,
+    "20a": 3.4228,
+    "20b": 2.5033,
+    "20c": 1.3797,
+    "21a": 0.0402,
+    "21b": 0.0377,
+    "21c": 0.0407,
+    "22a": 0.4013,
+    "22b": 0.2842,
+    "22c": 1.277,
+    "22d": 0.7759,
+    "23a": 0.15,
+    "23b": 0.0404,
+    "23c": 0.2144,
+    "24a": 0.4024,
+    "24b": 0.0553,
+    "25a": 2.7394,
+    "25b": 0.2389,
+    "25c": 10.6459,
+    "26a": 13.2867,
+    "26b": 0.1923,
+    "26c": 41.8949,
+    "27a": 0.0463,
+    "27b": 0.0402,
+    "27c": 0.0521,
+    "28a": 0.5729,
+    "28b": 0.3481,
+    "28c": 1.2331,
+    "29a": 0.0652,
+    "29b": 0.0633,
+    "29c": 0.1058,
+    "30a": 1.8914,
+    "30b": 0.2547,
+    "30c": 9.1985,
+    "31a": 0.9323,
+    "31b": 0.3417,
+    "31c": 0.8476,
+    "32a": 0.0066,
+    "32b": 0.0901,
+    "33a": 0.0557,
+    "33b": 0.057,
+    "33c": 0.0931
+  }
+}
